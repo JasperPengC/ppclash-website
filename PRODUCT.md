@@ -33,13 +33,16 @@ PP Clash 是免费、跨平台（macOS / Windows / Linux / Android）、面向�
 
 - 站点双语：简体中文（根路径）与 English（`/en/`），内容一一对应。
 - **PP Clash 不提供代理节点或订阅服务**——该事实必须在官网显著位置呈现。
-- 已完成实机测试：macOS Intel、Windows x64、Android ARM64；Apple 芯片、Windows ARM64、Linux 与 Android x86_64 构建待实机验证。文档与下载页必须如实标注，不得宣称全部平台已验证。
-- macOS 安装包本地签名、尚未公证；首次打开需"系统设置 → 隐私与安全性 → 仍要打开"。
+- v0.2.4 验证范围：macOS Intel、Windows x64、Android ARM64 已完成实机测试；Linux x64 已运行验证，Linux ARM64 已在 QEMU 验证，Android x86_64 已在 Android 15 模拟器验证。Apple 芯片与 Windows ARM64 仍待目标设备运行测试，Linux ARM64 尚无物理设备测试。不得把模拟环境写成实机验证。
+- macOS 需要 13.5+，安装包本地签名、尚未公证；首次打开需"系统设置 → 隐私与安全性 → 仍要打开"。
 - Linux 需要 WebKitGTK 4.1 与 Ayatana AppIndicator。
 - 底层 mihomo；应用 Tauri / Rust / React / TypeScript；AGPL-3.0-only。
 - 桌面系统代理不接管 UDP；UDP（如 WebRTC）流量需 TUN。Android 使用系统 VPN，连接时需要用户授权。
 - Android 自 v0.2.3 正式发布，要求 Android 7.0+、64 位设备；APK 架构为 arm64-v8a / x86_64。AAB 用于分发，不作为直接安装入口。
 - Android 内置分流数据库。
+- v0.2.4 内置完整 Sub-Store，本机处理来源与组合、筛选、重命名、脚本、预览、导出与加入应用；桌面与 Android 均可用。
+- WebDAV 加密备份覆盖订阅、节点选择、覆写与 Sub-Store 数据，支持历史、计划备份与恢复预览；不是实时同步。服务器密码与备份口令独立，旧备份需要原口令。Android 使用 Keystore 保护凭据。
+- Android 7.0 与 16 KiB 页设备仅有构建与静态检查，尚无运行验证；最终小屏布局调整尚未补跑 ARM64 真机，系统杀进程后的后台备份唤醒仍待验证。
 - 稳定出口优先于最低延迟：测速不切节点；后台保守故障切换（两分钟、两站三轮、十分钟冷却）。
 - GitHub 仓库地址：<https://github.com/JasperPengC/pp-clash>，集中定义在 `docs/.vitepress/repo.ts` 的 `GITHUB_REPO`。下载页与安装文档的安装包列表由 `ReleaseDownloads.vue` 自动解析最新 Release（构建时快照 + 访问时刷新），不再手写文件名。
 
@@ -52,7 +55,7 @@ PP Clash 是免费、跨平台（macOS / Windows / Linux / Android）、面向�
 ## Evidence on Hand
 
 - `assets/brand/`：logo-light.svg、logo-dark.svg（猫头 logo）、favicon.svg
-- `assets/images/`：showcase-light.webp、showcase-dark.webp（2980×1640 桌面与 Android 同屏截图，演示数据）、特征裁片明暗成对
+- `docs/public/images/`：showcase-light.webp、showcase-dark.webp（2980×1640 桌面与 Android 同屏）及 android-light.webp、android-dark.webp（1840×1876 Android 概览与订阅）；v0.2.4 开发预览，演示数据与绘制的设备外框
 - 上游 `README.zh-CN.md` / `README.md`（官方功能与安装事实）
 - 上游 `PRODUCT.md` / `DESIGN.md`（产品与视觉权威，已复制到本仓库）
 

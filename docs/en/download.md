@@ -18,18 +18,18 @@ PP Clash does not provide proxy nodes or subscription services. Please prepare y
 :::
 
 ::: tip Tested status
-Tested on hardware: macOS Intel, Windows x64 and Android ARM64. Apple silicon, Windows ARM64, Linux and Android x86_64 builds are still pending verification.
+macOS Intel, Windows x64 and Android ARM64 have been tested on hardware. Linux x64 has passed runtime verification, Linux ARM64 has been verified in QEMU, and Android x86_64 in an Android 15 emulator. Apple silicon and Windows ARM64 still need target-device testing; Linux ARM64 has not been tested on physical hardware.
 :::
 
 ::: info Android release
-Android is available starting with v0.2.3 for 64-bit Android 7.0+ devices. Most phones use the `arm64-v8a` APK; choose `x86_64` for devices with that architecture. See the [Android Guide](/en/guide/android).
+Android supports 64-bit Android 7.0+ devices. v0.2.4 also includes Sub-Store and encrypted WebDAV backups. Most phones use the `arm64-v8a` APK; choose `x86_64` for devices with that architecture. See the [Android Guide](/en/guide/android).
 :::
 
-Get the installer and `SHA256SUMS` from the same release; see [Verify a download](/en/guide/install#verify-download). Read about this update in the [v0.2.3 release notes](/en/guide/changelog).
+Get the installer and `SHA256SUMS` from the same release; see [Verify a download](/en/guide/install#verify-download). Read about this update in the [v0.2.4 release notes](/en/guide/changelog).
 
 ## First launch on macOS
 
-The current macOS build is signed locally and not yet notarized by Apple. If the system blocks the first launch:
+macOS 13.5 or later is required. The current build is signed locally and not yet notarized by Apple. If the system blocks the first launch:
 
 1. Open "System Settings → Privacy & Security";
 2. Find PP Clash in the security notice and click "Open Anyway".

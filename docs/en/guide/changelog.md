@@ -2,6 +2,32 @@
 
 This page covers changes that affect use and upgrades. The [download page](/en/download) reads installers from the latest stable GitHub release.
 
+## v0.2.4 · Collections and encrypted backups
+
+Released November 27, 2026. [Read the full GitHub release notes](https://github.com/JasperPengC/pp-clash/releases/tag/v0.2.4).
+
+### Full Sub-Store service
+
+Desktop and Android can combine sources, filter and rename nodes, run processors, then preview, export or add the result to the app. Failures identify the affected step and reason. Row checkboxes appear only after choosing Batch actions. See [Sub-Store Collections](/en/guide/sub-store).
+
+### Encrypted WebDAV backups
+
+Back up subscriptions, node selections, overrides and Sub-Store data to your WebDAV server, with history, daily or weekly schedules and a preview before restore. The server password and backup passphrase are separate. Older backups require their original passphrase; this does not provide live sync. See [Backup & Restore](/en/guide/backup).
+
+### Android and desktop fixes
+
+- Android gains the full Sub-Store runtime, Keystore credential storage, routing-resource updates and background backup tasks.
+- Fixes for listeners and stale requests during Android VPN stop and reconnect; updates to navigation-bar insets, keyboard dialogs and the small-screen overview.
+- Fixes reopening the macOS window after closing it.
+- Consistent forms, buttons and spacing, with password fields for backup credentials and passphrases.
+
+### Install and upgrade
+
+- Requires macOS 13.5+. Packages remain locally signed and are not notarized by Apple.
+- An official Android v0.2.3 → v0.2.4 in-place upgrade has been verified in the x86_64 emulator, retaining subscriptions and backup settings. Update with the matching architecture and signature.
+- macOS Intel, Windows x64 and Android ARM64 have hardware business-flow testing. Linux x64 is runtime-verified, Linux ARM64 is verified in QEMU, and Android x86_64 in an Android 15 emulator. Apple silicon and Windows ARM64 still need target-device testing; Linux ARM64 has no physical-device test.
+- The final Android small-screen changes have not been rerun on ARM64 hardware. Android 7.0 and 16 KiB page-size devices have build and static checks only; waking background backups after process termination still needs testing.
+
 ## v0.2.3 · Android release
 
 Released November 20, 2026. [Read the full GitHub release notes](https://github.com/JasperPengC/pp-clash/releases/tag/v0.2.3).

@@ -6,7 +6,7 @@ layout: home
   <div class="pp-hero">
     <div class="pp-hero-copy" data-reveal>
       <h2 class="pp-display">让每一条连接，<span class="pp-tone">都按你的规则走</span></h2>
-      <p class="pp-hero-sub">一个客户端，管理订阅、代理分组与流量路由。规则、全局、直连随时切换；连接状态、延迟和流量一眼掌握。</p>
+      <p class="pp-hero-sub">合并订阅、切换节点、掌握流量，再把配置加密备份到自己的服务器。桌面与 Android，一个客户端统一管理。</p>
       <div class="pp-hero-cta">
         <a class="pp-btn pp-btn-brand" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>免费下载 PP Clash</a>
         <a class="pp-btn pp-btn-ghost" href="guide/introduction.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/></svg>阅读使用文档</a>
@@ -18,15 +18,15 @@ layout: home
     </div>
   </div>
   <div class="stage-footnote">
-    <span>macOS · Windows · Linux · Android · 界面使用演示数据</span>
+    <span>v0.2.4 · macOS · Windows · Linux · Android</span>
     <span>不提供代理节点或订阅服务，请自行准备订阅</span>
-    <span>免费开源 · AGPL-3.0 · 基于 mihomo</span>
+    <span>免费开源 · 开发预览截图，使用演示数据</span>
   </div>
 </section>
 <nav class="pp-rail" aria-label="首页分段导航">
   <a href="#top" class="on" aria-label="产品介绍"></a>
   <a href="#routing" aria-label="分流引擎"></a>
-  <a href="#local" aria-label="本机与开源"></a>
+  <a href="#local" aria-label="订阅与备份"></a>
   <a href="#download" aria-label="下载与常见问题"></a>
 </nav>
 <section class="pp-slide pp-slide-cinema" id="routing">
@@ -44,25 +44,25 @@ layout: home
 <section class="pp-slide pp-slide-flow" id="local">
   <div class="pp-section">
     <div class="pp-feat-head" data-reveal>
-      <h2 class="pp-display">配置与数据，<span class="pp-tone">留在本机</span></h2>
-      <p class="pp-lead">订阅与连接记录在本机管理；桌面端提供覆写、内核管理和备份工具。免费且不设任何收费层级。</p>
+      <h2 class="pp-display">订阅到备份，<span class="pp-tone">都由你掌控</span></h2>
+      <p class="pp-lead">Sub-Store 在本机处理订阅；WebDAV 将加密备份存到你自己的服务器。桌面与 Android 都能用。</p>
     </div>
     <div class="pp-feat-grid rev">
       <div class="pp-list-rows" data-reveal>
         <div class="pp-list-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
           <div>
-            <h3>订阅与分组</h3>
-            <p>导入订阅或本地配置，查看用量与到期时间；搜索、测速，记住上次选择的节点。</p>
-            <a href="guide/subscription.html">订阅与分组<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+            <h3>Sub-Store 订阅组合</h3>
+            <p>合并多个来源，筛选与重命名节点，运行处理脚本。先预览，再加入应用或导出。</p>
+            <a href="guide/sub-store.html">整理订阅与节点<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
           </div>
         </div>
         <div class="pp-list-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
           <div>
-            <h3>覆写与内核</h3>
-            <p>桌面端支持 YAML / JS 覆写，追加规则与合并冲突条目；管理内核版本、备份与恢复数据。</p>
-            <a href="guide/override.html">覆写配置<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+            <h3>WebDAV 加密备份</h3>
+            <p>备份订阅、节点选择、覆写与 Sub-Store 数据。换设备时先解密预览，再确认恢复。</p>
+            <a href="guide/backup.html">备份与跨设备恢复<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
           </div>
         </div>
         <div class="pp-list-row">
@@ -97,8 +97,8 @@ layout: home
       </div>
       <div class="pp-tile" data-reveal style="--rv-d: 80ms">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        <h3>本机运行</h3>
-        <p>配置与数据保存在本机，桌面端提供备份与恢复。</p>
+        <h3>桌面与手机</h3>
+        <p>订阅组合与加密备份两端通用，桌面另有内核管理与配置覆写。</p>
         <span class="pp-mono">mihomo core</span>
       </div>
       <div class="pp-tile" data-reveal style="--rv-d: 160ms">
@@ -128,7 +128,7 @@ layout: home
       </details>
       <details>
         <summary>支持哪些平台与架构？</summary>
-        <div class="pp-faq-a">桌面版支持 macOS（Intel / Apple 芯片）、Windows（x64 / ARM64）和 Linux（x64 / ARM64），已实机验证 macOS Intel 与 Windows x64。Android 正式版面向 Android 7.0+ 的 64 位设备，ARM64 已在 Android 13 手机上验证，x86_64 待实机验证。详见<a href="guide/android.html">Android 使用指南</a>。</div>
+        <div class="pp-faq-a">支持 macOS 13.5+、Windows、Linux 与 Android 7.0+。macOS Intel、Windows x64 和 Android ARM64 已实机验证；Linux x64 已运行验证，Linux ARM64 已在 QEMU 中验证，Android x86_64 已在 Android 15 模拟器验证。其余目标设备状态见<a href="download.html">下载页</a>。</div>
       </details>
       <details>
         <summary>macOS 首次打开被拦截怎么办？</summary>
@@ -140,7 +140,7 @@ layout: home
       </details>
       <details>
         <summary>我的配置和数据存在哪里？</summary>
-        <div class="pp-faq-a">保存在本机应用数据目录，桌面端提供备份与恢复工具。安全防护取决于生效配置与实际流量接管情况，见<a href="guide/security.html">安全防护</a>。</div>
+        <div class="pp-faq-a">日常数据保存在本机。可选的 WebDAV 备份会将加密数据上传到你自己的服务器，桌面与 Android 均可使用；恢复前可预览内容。见<a href="guide/backup.html">备份与恢复</a>。</div>
       </details>
     </div>
   </div>

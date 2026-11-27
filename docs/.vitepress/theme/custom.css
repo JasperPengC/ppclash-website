@@ -251,6 +251,18 @@ html.dark .pp-theme-img .pp-img-dark {
   display: inline-flex;
 }
 
+.vp-doc .pp-doc-showcase {
+  max-width: 640px;
+  margin: 28px auto;
+}
+
+.pp-doc-showcase figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
 /* ---------- 导航栏：液态玻璃 ---------- */
 
 /* 首页单屏叙事：导航恒固定（VitePress 首页默认随页面滚走） */

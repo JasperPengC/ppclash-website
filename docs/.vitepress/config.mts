@@ -59,7 +59,7 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       title: 'PP Clash',
-      description: '免费的 mihomo 客户端，管理订阅、代理分组和流量路由。支持 macOS、Windows、Linux 与 Android。',
+      description: '免费的 mihomo 客户端，支持订阅组合、节点管理、流量分流与 WebDAV 加密备份。适用于 macOS、Windows、Linux 与 Android。',
       themeConfig: {
         nav: [
           { text: '文档', link: '/guide/introduction', activeMatch: '/guide/' },
@@ -80,6 +80,8 @@ export default defineConfig({
               items: [
                 { text: 'Android 使用指南', link: '/guide/android' },
                 { text: '订阅与分组', link: '/guide/subscription' },
+                { text: 'Sub-Store 订阅组合', link: '/guide/sub-store' },
+                { text: '备份与恢复', link: '/guide/backup' },
                 { text: '接管与分流', link: '/guide/routing' },
                 { text: '覆写配置', link: '/guide/override' },
                 { text: '安全防护', link: '/guide/security' }
@@ -125,7 +127,7 @@ export default defineConfig({
       lang: 'en-US',
       title: 'PP Clash',
       description:
-        'A free mihomo client for subscriptions, proxy groups and traffic routing on macOS, Windows, Linux and Android.',
+        'A free mihomo client with subscription collections, traffic routing and encrypted WebDAV backups on macOS, Windows, Linux and Android.',
       themeConfig: {
         nav: [
           { text: 'Docs', link: '/en/guide/introduction', activeMatch: '/en/guide/' },
@@ -146,6 +148,8 @@ export default defineConfig({
               items: [
                 { text: 'Android Guide', link: '/en/guide/android' },
                 { text: 'Subscriptions & Groups', link: '/en/guide/subscription' },
+                { text: 'Sub-Store Collections', link: '/en/guide/sub-store' },
+                { text: 'Backup & Restore', link: '/en/guide/backup' },
                 { text: 'Takeover & Routing', link: '/en/guide/routing' },
                 { text: 'Overrides', link: '/en/guide/override' },
                 { text: 'Security', link: '/en/guide/security' }

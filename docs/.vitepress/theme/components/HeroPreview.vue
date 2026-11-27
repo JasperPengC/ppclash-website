@@ -13,8 +13,8 @@ const shown = computed<Variant>(() => override.value ?? (isDark.value ? 'dark' :
 
 const alt = computed(() =>
   zh.value
-    ? 'PP Clash 桌面与 Android 同屏展示：当前节点、实时流量与连接控制，界面使用演示数据'
-    : 'PP Clash on desktop and Android: current node, live traffic and connection controls, shown with sample data'
+    ? 'PP Clash 0.2.4 桌面与 Android 概览：Sub-Store 入口、当前节点和流量曲线，开发预览界面使用演示数据'
+    : 'PP Clash 0.2.4 desktop and Android overview: Sub-Store entry, current node and traffic charts, captured from the development preview with sample data'
 )
 
 </script>
@@ -25,7 +25,7 @@ const alt = computed(() =>
       <img
         v-show="shown === 'light'"
         class="pp-preview-img"
-        :src="withBase('/images/showcase-light.webp')"
+        :src="withBase('/images/showcase-light.webp?v=0.2.4')"
         :alt="alt"
         width="2980"
         height="1640"
@@ -35,7 +35,7 @@ const alt = computed(() =>
       <img
         v-show="shown === 'dark'"
         class="pp-preview-img"
-        :src="withBase('/images/showcase-dark.webp')"
+        :src="withBase('/images/showcase-dark.webp?v=0.2.4')"
         :alt="alt"
         width="2980"
         height="1640"

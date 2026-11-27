@@ -6,7 +6,7 @@ layout: home
   <div class="pp-hero">
     <div class="pp-hero-copy" data-reveal>
       <h2 class="pp-display">Every connection, <span class="pp-tone">on your terms</span></h2>
-      <p class="pp-hero-sub">Manage subscriptions, proxy groups and traffic routing in one client. Switch between Rule, Global and Direct, then check latency, traffic and connection status at a glance.</p>
+      <p class="pp-hero-sub">Combine subscriptions, switch nodes and track traffic. Keep an encrypted backup on your own server. One client for desktop and Android.</p>
       <div class="pp-hero-cta">
         <a class="pp-btn pp-btn-brand" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download PP Clash — free</a>
         <a class="pp-btn pp-btn-ghost" href="guide/introduction.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/></svg>Read the docs</a>
@@ -18,15 +18,15 @@ layout: home
     </div>
   </div>
   <div class="stage-footnote">
-    <span>macOS · Windows · Linux · Android · Sample data</span>
+    <span>v0.2.4 · macOS · Windows · Linux · Android</span>
     <span>Does not provide proxy nodes or subscription services</span>
-    <span>Free & open source · AGPL-3.0 · Built on mihomo</span>
+    <span>Free & open source · Development preview with sample data</span>
   </div>
 </section>
 <nav class="pp-rail" aria-label="Section navigation">
   <a href="#top" class="on" aria-label="Introduction"></a>
   <a href="#routing" aria-label="Routing engine"></a>
-  <a href="#local" aria-label="Local & open source"></a>
+  <a href="#local" aria-label="Subscriptions & backups"></a>
   <a href="#download" aria-label="Download & FAQ"></a>
 </nav>
 <section class="pp-slide pp-slide-cinema" id="routing">
@@ -44,25 +44,25 @@ layout: home
 <section class="pp-slide pp-slide-flow" id="local">
   <div class="pp-section">
     <div class="pp-feat-head" data-reveal>
-      <h2 class="pp-display">Config and data <span class="pp-tone">stay on your machine</span></h2>
-      <p class="pp-lead">Subscriptions and connection records are managed locally. Desktop adds overrides, core management and backup tools. Free, with no paid tiers.</p>
+      <h2 class="pp-display">Your subscriptions. <span class="pp-tone">Your backups.</span></h2>
+      <p class="pp-lead">Sub-Store processes subscriptions locally. WebDAV stores encrypted backups on your own server. Both work on desktop and Android.</p>
     </div>
     <div class="pp-feat-grid rev">
       <div class="pp-list-rows" data-reveal>
         <div class="pp-list-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
           <div>
-            <h3>Subscriptions &amp; groups</h3>
-            <p>Import subscriptions or local configs, track usage and expiry, and compare latency. Your node selections are remembered.</p>
-            <a href="guide/subscription.html">Subscriptions &amp; groups<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+            <h3>Sub-Store collections</h3>
+            <p>Combine sources, filter and rename nodes, and run processors. Preview the result before adding it to the app or exporting.</p>
+            <a href="guide/sub-store.html">Organize subscriptions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
           </div>
         </div>
         <div class="pp-list-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
           <div>
-            <h3>Overrides &amp; core</h3>
-            <p>Desktop supports YAML / JS overrides with rule additions and conflict merging, core version management, and data backup and restore.</p>
-            <a href="guide/override.html">Overrides<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+            <h3>Encrypted WebDAV backups</h3>
+            <p>Back up subscriptions, node selections, overrides and Sub-Store data. Decrypt and preview before restoring on another device.</p>
+            <a href="guide/backup.html">Back up and restore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
           </div>
         </div>
         <div class="pp-list-row">
@@ -97,8 +97,8 @@ layout: home
       </div>
       <div class="pp-tile" data-reveal style="--rv-d: 80ms">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        <h3>Runs locally</h3>
-        <p>Config and data stay on your device. Desktop includes backup and restore tools.</p>
+        <h3>Desktop and phone</h3>
+        <p>Collections and encrypted backups on both. Desktop also includes core management and config overrides.</p>
         <span class="pp-mono">mihomo core</span>
       </div>
       <div class="pp-tile" data-reveal style="--rv-d: 160ms">
@@ -128,7 +128,7 @@ layout: home
       </details>
       <details>
         <summary>Which platforms and architectures are supported?</summary>
-        <div class="pp-faq-a">Desktop supports macOS (Intel / Apple silicon), Windows (x64 / ARM64) and Linux (x64 / ARM64), with macOS Intel and Windows x64 tested on hardware. The Android release supports 64-bit Android 7.0+ devices. ARM64 has been tested on an Android 13 phone; x86_64 is awaiting hardware testing. See <a href="guide/android.html">Android Guide</a>.</div>
+        <div class="pp-faq-a">Supports macOS 13.5+, Windows, Linux and Android 7.0+. macOS Intel, Windows x64 and Android ARM64 are hardware-tested. Linux x64 is runtime-verified, Linux ARM64 is verified in QEMU, and Android x86_64 in an Android 15 emulator. See <a href="download.html">Downloads</a> for the remaining target-device status.</div>
       </details>
       <details>
         <summary>macOS blocks the first open — what now?</summary>
@@ -140,7 +140,7 @@ layout: home
       </details>
       <details>
         <summary>Where do my config and data live?</summary>
-        <div class="pp-faq-a">In the local app data directory, with backup and restore tools on desktop. Protection depends on the active configuration and traffic capture. See <a href="guide/security.html">Security</a>.</div>
+        <div class="pp-faq-a">Everyday data stays on your device. Optional WebDAV backups upload encrypted data to your own server, on desktop and Android. Preview the content before restoring. See <a href="guide/backup.html">Backup &amp; Restore</a>.</div>
       </details>
     </div>
   </div>

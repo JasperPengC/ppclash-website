@@ -59,6 +59,7 @@ The Android overview shows your current node, latency, uptime and live upload/do
 
 - Tray/menu bar quick panel (macOS menu bar / Windows system tray): switch subscriptions, nodes and outbound mode without returning to the main window;
 - Android bottom navigation opens Nodes, Subscriptions, Connections and More; traffic statistics, routing rules, DNS and logs are under More;
-- Config and subscription changes stay explainable and revertible: failures keep usable data, and success notices match the stage actually completed.
+- Use [Sub-Store](/en/guide/sub-store) to combine sources or filter nodes, then preview and add the result to the app;
+- Before moving devices, create an encrypted WebDAV backup in [Backup & Restore](/en/guide/backup) and confirm the upload succeeded.
 
 Next: details on [Takeover & Routing](/en/guide/routing), or see [Security](/en/guide/security).

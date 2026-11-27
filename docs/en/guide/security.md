@@ -18,3 +18,9 @@ Results reflect the current app and core running configuration; they do not mean
 ::: tip Route UDP through the proxy too
 On desktop, STUN- and WebRTC-related UDP traffic requires TUN. Android uses the system VPN service with your permission. Protection depends on the active configuration and captured traffic. See [Takeover & Routing](/en/guide/routing).
 :::
+
+## Backups and processors
+
+WebDAV backups use a separate encryption passphrase. Restoring a backup requires the passphrase used when it was created. The server password and backup passphrase are configured separately; see [Backup & Restore](/en/guide/backup).
+
+Sub-Store processors run in a local Node.js service with file and network access. Only run scripts from sources you trust, and preview results before adding them to the app. See [Sub-Store Collections](/en/guide/sub-store).

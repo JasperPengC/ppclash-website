@@ -6,11 +6,11 @@ No. PP Clash does not provide proxy nodes or subscription services. Please prepa
 
 ## Where can I download Android?
 
-Open the [Android downloads](/en/download#download-android); most phones use the `arm64-v8a` APK. Android 7.0+ and a 64-bit device are required. ARM64 has been tested on hardware; x86_64 testing is pending. See the [Android Guide](/en/guide/android) for installation and VPN permission.
+Open the [Android downloads](/en/download#download-android); most phones use the `arm64-v8a` APK. Android 7.0+ and a 64-bit device are required. ARM64 has been tested on an Android 13 phone and x86_64 in an Android 15 emulator. Android 7.0 and 16 KiB page-size devices still need runtime testing. See the [Android Guide](/en/guide/android) for installation and VPN permission.
 
 ## What if Android subscription import keeps waiting?
 
-v0.2.3 bundles routing databases and shows the current import stage, so the first import no longer needs to download the bundled databases separately. If it still fails, check the subscription URL or local file, then use the on-screen message and logs to investigate network or configuration errors.
+Android bundles routing databases and shows the current import stage, so the first import no longer needs to download the bundled databases separately. If it still fails, check the subscription URL or local file, then use the on-screen message and logs to investigate network or configuration errors.
 
 ## macOS blocks the first launch
 
@@ -34,7 +34,19 @@ Group names, structure and order come entirely from your subscription. PP Clash 
 
 ## How do I back up and restore data?
 
-On desktop, use backup and restore in Settings; core versions and overrides have their own pages. Android updates use the matching official APK for the device architecture and normally retain subscriptions and settings.
+Desktop and Android both support encrypted WebDAV backups. Save the server settings and a separate backup passphrase, then back up immediately or decrypt and preview an entry in history before restoring. A restore replaces subscriptions, node selections, overrides and Sub-Store content while retaining the target device's connection and appearance settings. See [Backup & Restore](/en/guide/backup).
+
+## Can I combine multiple subscriptions?
+
+Yes. v0.2.4 includes Sub-Store for merging, filtering, renaming and script processing. Preview the result before adding it to the app or exporting. Row checkboxes appear after choosing **Batch actions** (批量操作). See [Sub-Store Collections](/en/guide/sub-store).
+
+## Is the backup passphrase the server password?
+
+No. The server password logs into WebDAV; the backup passphrase encrypts and restores data. Older backups need their original passphrase. Keep it safe separately.
+
+## Does WebDAV sync all devices in real time?
+
+No. It stores backup history. Another device must select a backup, decrypt and preview it, then confirm a restore.
 
 ## Is PP Clash free?
 

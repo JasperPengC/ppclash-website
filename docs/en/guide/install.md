@@ -7,16 +7,16 @@ Pick the desktop or Android installer that matches your operating system and CPU
 <ReleaseDownloads />
 
 ::: tip Tested status
-Tested on hardware: macOS Intel, Windows x64 and Android ARM64. Apple silicon, Windows ARM64, Linux and Android x86_64 builds are still pending verification.
+macOS Intel, Windows x64 and Android ARM64 have been tested on hardware. Linux x64 has passed runtime verification, Linux ARM64 has been verified in QEMU, and Android x86_64 in an Android 15 emulator. Apple silicon and Windows ARM64 still need target-device testing; Linux ARM64 has not been tested on physical hardware.
 :::
 
 ::: info Android release
-Android is available starting with v0.2.3 for 64-bit Android 7.0+ devices. Most phones use the `arm64-v8a` APK; choose `x86_64` for devices with that architecture. See the [Android Guide](/en/guide/android).
+Android supports 64-bit Android 7.0+ devices. v0.2.4 also includes Sub-Store and encrypted WebDAV backups. Most phones use the `arm64-v8a` APK; choose `x86_64` for devices with that architecture. See the [Android Guide](/en/guide/android).
 :::
 
 ## macOS
 
-Open the `.dmg` and drag PP Clash into your Applications folder.
+macOS 13.5 or later is required. Open the `.dmg` and drag PP Clash into your Applications folder.
 
 ::: warning Blocked on first launch?
 The current macOS build is signed locally and not yet notarized by Apple. Find PP Clash under "System Settings → Privacy & Security" and click "Open Anyway".
@@ -24,7 +24,7 @@ The current macOS build is signed locally and not yet notarized by Apple. Find P
 
 ## Windows
 
-Run the `-setup.exe` installer and follow the wizard.
+Quit PP Clash before updating. Run the `-setup.exe` installer for your CPU architecture and follow the wizard.
 
 ## Linux
 
@@ -38,24 +38,24 @@ Select an APK from the Android group above: most phones use `arm64-v8a`, while x
 
 ## Verify a download {#verify-download}
 
-Download the installer and `SHA256SUMS` from the **same release**, calculate the installer's SHA-256 digest and compare it with the **matching filename** in the list. These examples use the v0.2.3 Android ARM64 APK; substitute the actual filename for other installers.
+Download the installer and `SHA256SUMS` from the **same release**, calculate the installer's SHA-256 digest and compare it with the **matching filename** in the list. These examples use the v0.2.4 Android ARM64 APK; substitute the actual filename for other installers.
 
 macOS:
 
 ```bash
-shasum -a 256 "ppclash-android-arm64-v8a-v0.2.3.apk"
+shasum -a 256 "ppclash-android-arm64-v8a-v0.2.4.apk"
 ```
 
 Linux:
 
 ```bash
-sha256sum "ppclash-android-arm64-v8a-v0.2.3.apk"
+sha256sum "ppclash-android-arm64-v8a-v0.2.4.apk"
 ```
 
 Windows PowerShell:
 
 ```powershell
-Get-FileHash "ppclash-android-arm64-v8a-v0.2.3.apk" -Algorithm SHA256
+Get-FileHash "ppclash-android-arm64-v8a-v0.2.4.apk" -Algorithm SHA256
 ```
 
 Install only after the digests match. If they differ, download the file again from that release instead of installing a damaged file or one with an uncertain source.

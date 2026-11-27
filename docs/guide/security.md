@@ -18,3 +18,9 @@
 ::: tip 让 UDP 也走代理
 桌面端的 STUN 与 WebRTC 相关 UDP 流量需要通过 TUN 接管。Android 使用系统 VPN 服务，连接时需要授权。防护取决于实际生效配置和流量接管情况，见[接管与分流](/guide/routing)。
 :::
+
+## 备份与处理脚本
+
+WebDAV 备份使用独立口令加密，恢复时需要创建该备份的原口令。服务器密码与备份口令分别设置，详见[备份与恢复](/guide/backup)。
+
+Sub-Store 处理脚本在本地 Node.js 服务中运行，具有文件和网络访问能力。请只使用可信来源的脚本，预览结果后再加入应用，见 [Sub-Store 订阅组合](/guide/sub-store)。

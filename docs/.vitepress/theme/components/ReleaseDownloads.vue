@@ -24,8 +24,15 @@ const os = ref<Platform | null>(null)
 
 const CACHE_KEY = 'pp-latest-release'
 
-// 实测状态依据 v0.2.3 发布说明；新增构建不等于完成实机验证。
-const VERIFIED = new Set(['macos-x86_64', 'windows-amd64', 'android-arm64-v8a'])
+// 依据 v0.2.4 发布说明，分别标明真机、运行环境与模拟器验证。
+const VERIFICATION: Record<string, [string, string]> = {
+  'macos-x86_64': ['已实机验证', 'Tested on hardware'],
+  'windows-amd64': ['已实机验证', 'Tested on hardware'],
+  'android-arm64-v8a': ['Android 13 真机验证', 'Tested on an Android 13 phone'],
+  'android-x86_64': ['Android 15 模拟器验证', 'Verified in an Android 15 emulator'],
+  'linux-amd64': ['已运行验证', 'Runtime verified'],
+  'linux-arm64': ['QEMU 验证 · 未实机测试', 'Verified in QEMU; no physical-device test']
+}
 const PLATFORMS: Platform[] = ['macos', 'windows', 'linux', 'android']
 const PLATFORM_NAME: Record<Platform, string> = { macos: 'macOS', windows: 'Windows', linux: 'Linux', android: 'Android' }
 const ARCH_ORDER = ['aarch64', 'arm64-v8a', 'x86_64', 'amd64', 'arm64']
@@ -58,7 +65,7 @@ const groups = computed(() => {
         platform,
         rows: archs.map((arch) => ({
           arch,
-          verified: VERIFIED.has(`${platform}-${arch}`),
+          verification: VERIFICATION[`${platform}-${arch}`],
           files: mine
             .filter((a) => a.arch === arch)
             .sort((a, b) => EXT_ORDER.indexOf(a.ext) - EXT_ORDER.indexOf(b.ext))
@@ -131,8 +138,8 @@ onMounted(async () => {
         <div v-for="row in g.rows" :key="row.arch" class="pp-dl-row">
           <div class="pp-dl-arch">
             <strong>{{ archName(g.platform, row.arch) }}</strong>
-            <span class="pp-dl-status" :class="{ ok: row.verified }">
-              {{ row.verified ? (zh ? '已实机验证' : 'Tested on hardware') : zh ? '待实机验证' : 'Not yet tested on hardware' }}
+            <span class="pp-dl-status" :class="{ ok: row.verification }">
+              {{ row.verification ? row.verification[zh ? 0 : 1] : zh ? '待目标设备运行测试' : 'Pending target-device testing' }}
             </span>
           </div>
           <div class="pp-dl-files">
