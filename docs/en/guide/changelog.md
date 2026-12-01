@@ -2,6 +2,27 @@
 
 This page covers changes that affect use and upgrades. The [download page](/en/download) reads installers from the latest stable GitHub release.
 
+## v0.2.5 · App updates and mobile dialogs
+
+Released December 1, 2026. [Read the full GitHub release notes](https://github.com/JasperPengC/pp-clash/releases/tag/v0.2.5).
+
+### App updates
+
+The update window shows full release notes, download progress, speed and verification status. Downloads and verification continue when it is collapsed. After verification, open the installer and confirm installation. Failed downloads can be retried, and a verified package can be reopened if the installer fails to launch. Desktop packages match the machine's processor architecture. See [App Updates](/en/guide/update).
+
+### Mobile dialogs
+
+Dialogs use consistent centering within the visible area, safe margins and content scrolling. Actions remain reachable in landscape, after rotation and with the software keyboard open. The source README also adds open-source project details and development resource credits; see [About & Credits](/en/guide/about).
+
+### Verification for this release
+
+- Official macOS Intel and Linux x64 packages passed app launch checks. Windows x64 and both Linux architectures passed bundled Node.js/Sub-Store service checks; Linux ARM64 used QEMU.
+- Full Windows UI validation and target-device testing on Apple silicon and Windows ARM64 remain pending. Linux ARM64 has no physical-device test.
+- Portrait and landscape dialogs, light and dark themes, the real keyboard and rotation passed targeted Android ARM64 hardware checks. Update-state interaction checks used isolated sample data.
+- An official Android v0.2.4 → v0.2.5 upgrade passed through the real app entry and system installer in the x86_64 emulator, retaining subscriptions and settings. Official APK dialogs and the real keyboard also passed checks.
+- Real HTTPS downloads, progress and SHA-256 verification passed checks, as did rejection of incorrect checksums, downgrades and external paths.
+- Android 7.0 and 16 KiB page-size devices still have build and static checks only. System-scheduled backup wakeup after process termination remains unverified.
+
 ## v0.2.4 · Collections and encrypted backups
 
 Released November 27, 2026. [Read the full GitHub release notes](https://github.com/JasperPengC/pp-clash/releases/tag/v0.2.4).

@@ -61,5 +61,6 @@ The Android overview shows your current node, latency, uptime and live upload/do
 - Android bottom navigation opens Nodes, Subscriptions, Connections and More; traffic statistics, routing rules, DNS and logs are under More;
 - Use [Sub-Store](/en/guide/sub-store) to combine sources or filter nodes, then preview and add the result to the app;
 - Before moving devices, create an encrypted WebDAV backup in [Backup & Restore](/en/guide/backup) and confirm the upload succeeded.
+- Check Settings for later releases, read the notes, download and verify, then confirm installation. See [App Updates](/en/guide/update).
 
 Next: details on [Takeover & Routing](/en/guide/routing), or see [Security](/en/guide/security).

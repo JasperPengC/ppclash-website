@@ -72,6 +72,7 @@ export default defineConfig({
               items: [
                 { text: '产品介绍', link: '/guide/introduction' },
                 { text: '下载与安装', link: '/guide/install' },
+                { text: '应用更新', link: '/guide/update' },
                 { text: '快速上手', link: '/guide/quick-start' }
               ]
             },
@@ -91,7 +92,8 @@ export default defineConfig({
               text: '帮助',
               items: [
                 { text: '常见问题', link: '/guide/faq' },
-                { text: '版本更新', link: '/guide/changelog' }
+                { text: '版本更新', link: '/guide/changelog' },
+                { text: '关于与致谢', link: '/guide/about' }
               ]
             }
           ]
@@ -140,6 +142,7 @@ export default defineConfig({
               items: [
                 { text: 'Introduction', link: '/en/guide/introduction' },
                 { text: 'Download & Install', link: '/en/guide/install' },
+                { text: 'App Updates', link: '/en/guide/update' },
                 { text: 'Quick Start', link: '/en/guide/quick-start' }
               ]
             },
@@ -159,7 +162,8 @@ export default defineConfig({
               text: 'Help',
               items: [
                 { text: 'FAQ', link: '/en/guide/faq' },
-                { text: 'Release Notes', link: '/en/guide/changelog' }
+                { text: 'Release Notes', link: '/en/guide/changelog' },
+                { text: 'About & Credits', link: '/en/guide/about' }
               ]
             }
           ]

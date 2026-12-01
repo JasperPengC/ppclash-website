@@ -2,7 +2,7 @@
 
 PP Clash for Android includes Overview, Nodes, Subscriptions, Connections and More. Overview shows the current node, latency and live traffic; the connection button starts the system VPN.
 
-v0.2.4 also includes the full Sub-Store service, encrypted WebDAV backups and routing-resource updates. Get an APK from [Android downloads](/en/download#download-android), or read the [release notes](/en/guide/changelog).
+v0.2.5 updates the app update window and dialog layouts, alongside the full Sub-Store service, encrypted WebDAV backups and routing-resource updates. Get an APK from [Android downloads](/en/download#download-android), or read the [release notes](/en/guide/changelog).
 
 <figure class="pp-doc-showcase">
   <ThemeImage light="/images/android-light.webp?v=0.2.4" dark="/images/android-dark.webp?v=0.2.4" alt="PP Clash 0.2.4 Android overview and subscription management: connection controls, live traffic, usage, expiry and subscription actions, captured from the development preview with sample data" width="1840" height="1876" />
@@ -18,7 +18,9 @@ v0.2.4 also includes the full Sub-Store service, encrypted WebDAV backups and ro
 
 Only 64-bit devices are supported. Most Android phones use `arm64-v8a`. The `.aab` release asset is for app distribution and cannot be installed directly like an APK.
 
-Both verified environments use 4 KiB memory pages. Android 7.0 and 16 KiB page-size devices currently have build and static checks only, with no runtime verification. The final v0.2.4 small-screen overview changes were verified in the x86_64 emulator and have not been rerun on ARM64 hardware.
+For v0.2.5, portrait and landscape dialogs, light and dark themes, the real keyboard and rotation passed targeted ARM64 hardware checks. Update-state interaction checks used isolated sample data. Official APK dialogs, the real keyboard and an in-place upgrade were verified in the x86_64 emulator. Real HTTPS downloads, progress and SHA-256 verification were also checked.
+
+Both verified environments use 4 KiB memory pages. Android 7.0 and 16 KiB page-size devices currently have build and static checks only, with no runtime verification.
 
 ## Install and connect
 
@@ -53,11 +55,11 @@ Saved credentials are protected with Android Keystore. Background backup tasks h
 
 ## Upgrades and migration {#upgrade}
 
-Settings includes update checks, a check-on-launch option, and a download action that opens the system installer after verification. Updates come from GitHub Releases and require an APK for your architecture with valid SHA-256 information.
+Open **Settings → App updates** (应用更新) to check for a release. The window shows full release notes, download progress, speed and verification status. Downloads and verification continue when it is collapsed. After verification, choose **Open installer** (打开安装器), then confirm in the system installer. You can retry if it fails to open. See [App Updates](/en/guide/update).
 
 **Official release → later official release:** install the APK for your architecture with the same signature over the existing app to retain subscriptions and settings. If Android reports a signature conflict, check the original installation source before uninstalling and losing data.
 
-An official v0.2.3 → v0.2.4 in-place upgrade has been verified in the x86_64 emulator, retaining subscriptions and backup settings. You can still create an encrypted backup before updating.
+An official v0.2.4 → v0.2.5 in-place upgrade was verified through the real app entry and system installer in the x86_64 emulator, retaining subscriptions and settings. You can still create an [encrypted backup](/en/guide/backup) before updating.
 
 For manual verification, download the APK and `SHA256SUMS` from the same release, calculate the APK's SHA-256 digest and compare it with the matching filename in the list. See [Download & Install](/en/guide/install#verify-download) for commands.
 

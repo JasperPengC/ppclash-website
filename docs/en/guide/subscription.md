@@ -15,7 +15,7 @@ Android bundles routing databases, so the first import does not need to download
 
 ## Combine and process subscriptions
 
-v0.2.4 includes the full Sub-Store service on desktop and Android. Manage sources and collections, filter and rename nodes, run processors, and preview or export results. Use **Add to app** (加入应用) to add a source or collection to the subscription list, then switch to it.
+The full Sub-Store service is built in on desktop and Android. Manage sources and collections, filter and rename nodes, run processors, and preview or export results. Use **Add to app** (加入应用) to add a source or collection to the subscription list, then switch to it.
 
 Combining subscriptions within the app requires at least two sources. The originals remain available, and refreshing a collection reads the sources again. Switch to another subscription before editing an active collection. Follow [Sub-Store Collections](/en/guide/sub-store) for details.
 

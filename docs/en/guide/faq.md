@@ -38,7 +38,7 @@ Desktop and Android both support encrypted WebDAV backups. Save the server setti
 
 ## Can I combine multiple subscriptions?
 
-Yes. v0.2.4 includes Sub-Store for merging, filtering, renaming and script processing. Preview the result before adding it to the app or exporting. Row checkboxes appear after choosing **Batch actions** (批量操作). See [Sub-Store Collections](/en/guide/sub-store).
+Yes. The built-in Sub-Store supports merging, filtering, renaming and script processing. Preview the result before adding it to the app or exporting. Row checkboxes appear after choosing **Batch actions** (批量操作). See [Sub-Store Collections](/en/guide/sub-store).
 
 ## Is the backup passphrase the server password?
 
@@ -48,10 +48,18 @@ No. The server password logs into WebDAV; the backup passphrase encrypts and res
 
 No. It stores backup history. Another device must select a backup, decrypt and preview it, then confirm a restore.
 
+## Does collapsing the update window stop the download?
+
+While the app is running, downloads and verification continue after the window is collapsed. Reopen it from the desktop sidebar or version, or the Android page header or Settings. After verification, choose **Open installer** (打开安装器) and confirm installation in the system. See [App Updates](/en/guide/update).
+
+## What if the update installer will not open?
+
+Choose **Retry installation** (重试安装) to reopen the verified package. If it reports that the installer opened but no window appears, check system prompts, then choose **Open installer again** (再次打开安装器). Manually downloaded files still need [verification](/en/guide/install#verify-download).
+
 ## Is PP Clash free?
 
 Yes — free, with features organized by scenario and no paid tiers.
 
 ## Which open-source components does it use?
 
-The proxy core is [mihomo](https://github.com/MetaCubeX/mihomo); the app is built with Tauri, Rust, React and TypeScript. The project is licensed under [AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.html); third-party licenses are listed in [THIRD_PARTY_NOTICES.md](https://github.com/JasperPengC/pp-clash/blob/main/THIRD_PARTY_NOTICES.md).
+The proxy core is [mihomo](https://github.com/MetaCubeX/mihomo), subscription processing uses Sub-Store, and the app is built with Tauri, Rust, React and TypeScript. See [About & Credits](/en/guide/about) for the main open-source components, third-party licenses and development resource support.

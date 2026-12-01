@@ -24,14 +24,14 @@ const os = ref<Platform | null>(null)
 
 const CACHE_KEY = 'pp-latest-release'
 
-// 依据 v0.2.4 发布说明，分别标明真机、运行环境与模拟器验证。
+// 依据 v0.2.5 发布说明，区分应用启动、服务检查和真机/模拟器专项。
 const VERIFICATION: Record<string, [string, string]> = {
-  'macos-x86_64': ['已实机验证', 'Tested on hardware'],
-  'windows-amd64': ['已实机验证', 'Tested on hardware'],
-  'android-arm64-v8a': ['Android 13 真机验证', 'Tested on an Android 13 phone'],
+  'macos-x86_64': ['应用启动检查通过', 'App launch checked'],
+  'windows-amd64': ['Sub-Store 服务已检查 · 界面待验收', 'Sub-Store checked; UI pending'],
+  'android-arm64-v8a': ['Android 13 真机专项验证', 'Targeted Android 13 device checks'],
   'android-x86_64': ['Android 15 模拟器验证', 'Verified in an Android 15 emulator'],
-  'linux-amd64': ['已运行验证', 'Runtime verified'],
-  'linux-arm64': ['QEMU 验证 · 未实机测试', 'Verified in QEMU; no physical-device test']
+  'linux-amd64': ['启动与服务检查通过', 'Launch & service checks passed'],
+  'linux-arm64': ['QEMU 服务检查 · 未实机测试', 'Service checks in QEMU; no hardware test']
 }
 const PLATFORMS: Platform[] = ['macos', 'windows', 'linux', 'android']
 const PLATFORM_NAME: Record<Platform, string> = { macos: 'macOS', windows: 'Windows', linux: 'Linux', android: 'Android' }

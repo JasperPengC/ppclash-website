@@ -38,7 +38,7 @@ Linux 需要 WebKitGTK 4.1 和 Ayatana AppIndicator。AppImage 仍使用系统�
 
 ## 能把多个订阅合并吗？
 
-可以。v0.2.4 内置 Sub-Store，支持合并、筛选、重命名和处理脚本。预览后可加入应用或导出；多条内容的复选框在点击“批量操作”后显示。见 [Sub-Store 订阅组合](/guide/sub-store)。
+可以。内置 Sub-Store 支持合并、筛选、重命名和处理脚本。预览后可加入应用或导出；多条内容的复选框在点击“批量操作”后显示。见 [Sub-Store 订阅组合](/guide/sub-store)。
 
 ## 备份口令和服务器密码是同一个吗？
 
@@ -48,10 +48,18 @@ Linux 需要 WebKitGTK 4.1 和 Ayatana AppIndicator。AppImage 仍使用系统�
 
 不会。它保存备份历史，另一台设备需要手动选择备份、解密预览并确认恢复。
 
+## 收起更新窗口会停止下载吗？
+
+应用保持运行时，收起窗口不会停止下载或校验。桌面侧栏、版本号或 Android 页面顶部与设置页可以重新打开更新窗口。校验通过后仍需点击“打开安装器”，并在系统中确认安装。见[应用更新](/guide/update)。
+
+## 更新安装器打不开怎么办？
+
+点击“重试安装”再次打开已校验的安装包；如果提示已打开但没有窗口，先检查系统安装提示，再选择“再次打开安装器”。手动下载的文件仍需校验，见[下载与安装](/guide/install#verify-download)。
+
 ## PP Clash 是免费的吗？
 
 免费。功能按使用场景组织，不设收费层级。
 
 ## 使用了哪些开源组件？
 
-代理核心为 [mihomo](https://github.com/MetaCubeX/mihomo)，应用基于 Tauri、Rust、React 与 TypeScript 构建。项目采用 [AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.html) 许可，第三方组件许可信息见 [THIRD_PARTY_NOTICES.md](https://github.com/JasperPengC/pp-clash/blob/main/THIRD_PARTY_NOTICES.md)。
+代理核心为 [mihomo](https://github.com/MetaCubeX/mihomo)，订阅处理使用 Sub-Store，应用基于 Tauri、Rust、React 与 TypeScript 构建。主要开源组件、第三方许可和开发资源支持见[关于与致谢](/guide/about)。

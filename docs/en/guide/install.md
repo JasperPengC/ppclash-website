@@ -7,11 +7,11 @@ Pick the desktop or Android installer that matches your operating system and CPU
 <ReleaseDownloads />
 
 ::: tip Tested status
-macOS Intel, Windows x64 and Android ARM64 have been tested on hardware. Linux x64 has passed runtime verification, Linux ARM64 has been verified in QEMU, and Android x86_64 in an Android 15 emulator. Apple silicon and Windows ARM64 still need target-device testing; Linux ARM64 has not been tested on physical hardware.
+For v0.2.5, macOS Intel and Linux x64 packages passed app launch checks. Windows x64 and both Linux architectures passed bundled Node.js/Sub-Store service checks; Linux ARM64 used QEMU. Full Windows UI validation and target-device testing on Apple silicon and Windows ARM64 remain pending. Linux ARM64 has no physical-device test. See the [Android Guide](/en/guide/android) for this release's targeted checks and upgrade validation.
 :::
 
 ::: info Android release
-Android supports 64-bit Android 7.0+ devices. v0.2.4 also includes Sub-Store and encrypted WebDAV backups. Most phones use the `arm64-v8a` APK; choose `x86_64` for devices with that architecture. See the [Android Guide](/en/guide/android).
+Android supports 64-bit Android 7.0+ devices and includes Sub-Store and encrypted WebDAV backups. Most phones use the `arm64-v8a` APK; choose `x86_64` for devices with that architecture. See the [Android Guide](/en/guide/android).
 :::
 
 ## macOS
@@ -38,28 +38,28 @@ Select an APK from the Android group above: most phones use `arm64-v8a`, while x
 
 ## Verify a download {#verify-download}
 
-Download the installer and `SHA256SUMS` from the **same release**, calculate the installer's SHA-256 digest and compare it with the **matching filename** in the list. These examples use the v0.2.4 Android ARM64 APK; substitute the actual filename for other installers.
+Download the installer and `SHA256SUMS` from the **same release**, calculate the installer's SHA-256 digest and compare it with the **matching filename** in the list. These examples use the v0.2.5 Android ARM64 APK; substitute the actual filename for other installers.
 
 macOS:
 
 ```bash
-shasum -a 256 "ppclash-android-arm64-v8a-v0.2.4.apk"
+shasum -a 256 "ppclash-android-arm64-v8a-v0.2.5.apk"
 ```
 
 Linux:
 
 ```bash
-sha256sum "ppclash-android-arm64-v8a-v0.2.4.apk"
+sha256sum "ppclash-android-arm64-v8a-v0.2.5.apk"
 ```
 
 Windows PowerShell:
 
 ```powershell
-Get-FileHash "ppclash-android-arm64-v8a-v0.2.4.apk" -Algorithm SHA256
+Get-FileHash "ppclash-android-arm64-v8a-v0.2.5.apk" -Algorithm SHA256
 ```
 
 Install only after the digests match. If they differ, download the file again from that release instead of installing a damaged file or one with an uncertain source.
 
 ## Next steps
 
-Once installed, head to [Quick Start](/en/guide/quick-start).
+Once installed, head to [Quick Start](/en/guide/quick-start). For later versions, follow [App Updates](/en/guide/update) to download and confirm installation.

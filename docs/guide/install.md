@@ -7,11 +7,11 @@
 <ReleaseDownloads />
 
 ::: tip 实测状态
-macOS Intel、Windows x64 与 Android ARM64 已完成实机测试；Linux x64 已完成运行验证，Linux ARM64 已在 QEMU 中验证，Android x86_64 已在 Android 15 模拟器验证。Apple 芯片、Windows ARM64 仍待目标设备运行测试；Linux ARM64 尚无物理设备测试。
+v0.2.5 的 macOS Intel、Linux x64 安装包已通过应用启动检查；Windows x64 与 Linux 双架构已通过包内 Node.js/Sub-Store 服务检查，其中 Linux ARM64 使用 QEMU。完整 Windows 应用界面、Apple 芯片与 Windows ARM64 目标设备运行仍待验证，Linux ARM64 尚无物理设备测试。Android 的本版专项与升级验证见 [Android 使用指南](/guide/android)。
 :::
 
 ::: info Android 正式版
-Android 支持 7.0+ 的 64 位设备，v0.2.4 同样提供 Sub-Store 与 WebDAV 加密备份。多数手机选择 `arm64-v8a` APK；`x86_64` 适用于对应架构设备。详见 [Android 使用指南](/guide/android)。
+Android 支持 7.0+ 的 64 位设备，内置 Sub-Store 与 WebDAV 加密备份。多数手机选择 `arm64-v8a` APK；`x86_64` 适用于对应架构设备。详见 [Android 使用指南](/guide/android)。
 :::
 
 ## macOS
@@ -38,28 +38,28 @@ Linux 需要 WebKitGTK 4.1 和 Ayatana AppIndicator；AppImage 仍使用系统�
 
 ## 校验下载文件 {#verify-download}
 
-从**同一个 Release** 获取安装包与 `SHA256SUMS`，计算安装包的 SHA-256，并与清单中**同名文件**的值比较。以下以 v0.2.4 的 Android ARM64 APK 为例；其他安装包请替换为实际文件名。
+从**同一个 Release** 获取安装包与 `SHA256SUMS`，计算安装包的 SHA-256，并与清单中**同名文件**的值比较。以下以 v0.2.5 的 Android ARM64 APK 为例；其他安装包请替换为实际文件名。
 
 macOS：
 
 ```bash
-shasum -a 256 "ppclash-android-arm64-v8a-v0.2.4.apk"
+shasum -a 256 "ppclash-android-arm64-v8a-v0.2.5.apk"
 ```
 
 Linux：
 
 ```bash
-sha256sum "ppclash-android-arm64-v8a-v0.2.4.apk"
+sha256sum "ppclash-android-arm64-v8a-v0.2.5.apk"
 ```
 
 Windows PowerShell：
 
 ```powershell
-Get-FileHash "ppclash-android-arm64-v8a-v0.2.4.apk" -Algorithm SHA256
+Get-FileHash "ppclash-android-arm64-v8a-v0.2.5.apk" -Algorithm SHA256
 ```
 
 确认摘要完全一致后再安装。如果不一致，请重新从该 Release 下载，不要继续安装损坏或来源不明的文件。
 
 ## 下一步
 
-安装完成后进入 [快速上手](/guide/quick-start)。
+安装完成后进入 [快速上手](/guide/quick-start)。后续版本可按[应用更新](/guide/update)中的步骤下载并确认安装。

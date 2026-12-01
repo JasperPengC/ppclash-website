@@ -33,7 +33,7 @@ PP Clash 是免费、跨平台（macOS / Windows / Linux / Android）、面向�
 
 - 站点双语：简体中文（根路径）与 English（`/en/`），内容一一对应。
 - **PP Clash 不提供代理节点或订阅服务**——该事实必须在官网显著位置呈现。
-- v0.2.4 验证范围：macOS Intel、Windows x64、Android ARM64 已完成实机测试；Linux x64 已运行验证，Linux ARM64 已在 QEMU 验证，Android x86_64 已在 Android 15 模拟器验证。Apple 芯片与 Windows ARM64 仍待目标设备运行测试，Linux ARM64 尚无物理设备测试。不得把模拟环境写成实机验证。
+- v0.2.5 验证范围：macOS Intel、Linux x64 正式包已通过应用启动检查；Windows x64 与 Linux 双架构已通过包内 Node.js/Sub-Store 服务检查，其中 Linux ARM64 使用 QEMU。完整 Windows 应用界面验收、Apple 芯片与 Windows ARM64 目标设备运行仍待完成，Linux ARM64 尚无物理设备测试。不得把启动检查、服务检查或模拟环境写成完整实机验收。
 - macOS 需要 13.5+，安装包本地签名、尚未公证；首次打开需"系统设置 → 隐私与安全性 → 仍要打开"。
 - Linux 需要 WebKitGTK 4.1 与 Ayatana AppIndicator。
 - 底层 mihomo；应用 Tauri / Rust / React / TypeScript；AGPL-3.0-only。
@@ -42,7 +42,10 @@ PP Clash 是免费、跨平台（macOS / Windows / Linux / Android）、面向�
 - Android 内置分流数据库。
 - v0.2.4 内置完整 Sub-Store，本机处理来源与组合、筛选、重命名、脚本、预览、导出与加入应用；桌面与 Android 均可用。
 - WebDAV 加密备份覆盖订阅、节点选择、覆写与 Sub-Store 数据，支持历史、计划备份与恢复预览；不是实时同步。服务器密码与备份口令独立，旧备份需要原口令。Android 使用 Keystore 保护凭据。
-- Android 7.0 与 16 KiB 页设备仅有构建与静态检查，尚无运行验证；最终小屏布局调整尚未补跑 ARM64 真机，系统杀进程后的后台备份唤醒仍待验证。
+- v0.2.5 的 Android 弹窗横竖屏、深浅主题、真实键盘与旋转专项已在 ARM64 真机验证；更新状态交互专项使用隔离模拟数据。正式版 v0.2.4 → v0.2.5 已在 x86_64 模拟器通过真实应用入口与系统安装器覆盖升级，订阅和设置保留。
+- Android 7.0 与 16 KiB 页设备仅有构建与静态检查，尚无运行验证；系统杀进程后的后台备份唤醒仍待验证。
+- 应用更新展示完整发布说明、下载进度、速度与 SHA-256 校验，收起窗口后继续下载/校验，由用户打开安装器确认安装；下载失败可重试，安装器打开失败可重新打开已校验包。桌面更新按本机处理器架构匹配安装包。
+- 主要开源组件、第三方许可与开发资源支持需与上游 README 一致，双语入口为 guide/about。
 - 稳定出口优先于最低延迟：测速不切节点；后台保守故障切换（两分钟、两站三轮、十分钟冷却）。
 - GitHub 仓库地址：<https://github.com/JasperPengC/pp-clash>，集中定义在 `docs/.vitepress/repo.ts` 的 `GITHUB_REPO`。下载页与安装文档的安装包列表由 `ReleaseDownloads.vue` 自动解析最新 Release（构建时快照 + 访问时刷新），不再手写文件名。
 

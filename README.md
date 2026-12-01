@@ -39,7 +39,7 @@ docs/
 │           └── RevealOnScroll.vue   # 渐显 + 视差 + 导航状态引擎
 ├── index.md              # 首页（中文）
 ├── download.md           # 下载页（中文）
-├── guide/                # 使用文档（中文，含 Android、Sub-Store、备份与恢复和版本更新）
+├── guide/                # 中文使用文档，含应用更新、Android、备份、版本说明与致谢
 ├── en/                   # English 镜像（index/download/guide）
 └── public/
     ├── brand/            # 猫头 logo（明/暗/favicon）
@@ -72,6 +72,7 @@ package.json / package-lock.json # 构建依赖与脚本
 ## 内容来源与同步
 
 - 已发布功能、安装包命名、实测状态与迁移注意事项以 `JasperPengC/pp-clash` 的 GitHub Release 为准，并核对同级 `PPClash` 仓库的双语 README 与实现。开发中的能力不能提前标成已发布。
-- 本次文档对齐 v0.2.4：完整 Sub-Store、WebDAV 加密备份与跨设备恢复、Android 凭据存储与资源更新，以及平台验证状态。双语指南新增 `guide/sub-store.md` 与 `guide/backup.md`，版本说明位于 `guide/changelog.md`。
+- 本次文档对齐 v0.2.5：应用更新窗口、下载与校验、手动确认安装、移动端弹窗和本版平台验证状态。双语指南新增 `guide/update.md` 与 `guide/about.md`，版本说明位于 `guide/changelog.md`。开源组件和开发资源支持以产品仓库双语 README 为准。
 - 四张截图（`showcase-*.webp`、`android-*.webp`）与猫头 logo 来自上游 `PPClash/assets/readme/`。v0.2.4 截图从开发预览截取，使用演示数据与绘制的设备外框；首页和 Android 指南明确标注。替换截图时同步图片 URL 的版本参数，检查明暗与移动端展示。
+- v0.2.5 未更换截图，保留图片的 v0.2.4 版本参数与图注，不将旧截图标成新版本界面。下载卡片的验证状态需随发布说明人工核对，不能沿用上一版的实机结论。
 - 双语必须成对修改：`docs/**`（中文）与 `docs/en/**`（English）一一对应。

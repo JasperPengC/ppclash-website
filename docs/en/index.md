@@ -18,7 +18,7 @@ layout: home
     </div>
   </div>
   <div class="stage-footnote">
-    <span>v0.2.4 · macOS · Windows · Linux · Android</span>
+    <span>v0.2.5 · macOS · Windows · Linux · Android</span>
     <span>Does not provide proxy nodes or subscription services</span>
     <span>Free & open source · Development preview with sample data</span>
   </div>
@@ -128,7 +128,7 @@ layout: home
       </details>
       <details>
         <summary>Which platforms and architectures are supported?</summary>
-        <div class="pp-faq-a">Supports macOS 13.5+, Windows, Linux and Android 7.0+. macOS Intel, Windows x64 and Android ARM64 are hardware-tested. Linux x64 is runtime-verified, Linux ARM64 is verified in QEMU, and Android x86_64 in an Android 15 emulator. See <a href="download.html">Downloads</a> for the remaining target-device status.</div>
+        <div class="pp-faq-a">Supports macOS 13.5+, Windows, Linux and Android 7.0+. In v0.2.5, macOS Intel and Linux x64 passed app launch checks. Android passed targeted hardware dialog checks and an emulator in-place upgrade. Windows x64 passed bundled Sub-Store checks; full UI validation is pending. See <a href="download.html">Downloads</a> for each architecture.</div>
       </details>
       <details>
         <summary>macOS blocks the first open — what now?</summary>
@@ -150,6 +150,7 @@ layout: home
       <div class="pp-footer-links">
         <a href="download.html">Download</a>
         <a href="guide/introduction.html">Docs</a>
+        <a href="guide/about.html">About &amp; Credits</a>
         <a href="https://github.com/JasperPengC/pp-clash" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>

@@ -2,7 +2,7 @@
 
 PP Clash is a free proxy client for desktop and Android, managing [mihomo](https://github.com/MetaCubeX/mihomo) subscriptions, proxy groups and traffic routing.
 
-v0.2.4 adds the full Sub-Store service and encrypted WebDAV backups. Multiple proxy groups can each select their own node, with Rule, Global and Direct modes. Desktop captures traffic through System Proxy or TUN, while Android uses the system VPN. Subscription usage and connection records are always available.
+Desktop and Android include the full Sub-Store service and encrypted WebDAV backups. Multiple proxy groups can each select their own node, with Rule, Global and Direct modes. Desktop captures traffic through System Proxy or TUN, while Android uses the system VPN. Subscription usage and connection records are always available.
 
 ## Core features
 
@@ -13,6 +13,7 @@ v0.2.4 adds the full Sub-Store service and encrypted WebDAV backups. Multiple pr
 - **Subscription collections** — built-in [Sub-Store](/en/guide/sub-store) on desktop and Android combines sources, filters and renames nodes, and previews results before adding them to the app or exporting
 - **Encrypted backups** — back up subscriptions, node selections, overrides and Sub-Store data to your WebDAV server, with a preview before restore; see [Backup & Restore](/en/guide/backup)
 - **Desktop tools** — manage core versions and edit YAML / JavaScript [Overrides](/en/guide/override)
+- **App updates** — read release notes and track download progress, speed and verification. Downloads continue when the window is collapsed; confirm installation after verification. See [App Updates](/en/guide/update)
 - **Security** — default encrypted DNS, Fake-IP and STUN blocking in Rule mode, with WebRTC checks on desktop, see [Security](/en/guide/security)
 
 ::: danger Bring your own nodes
@@ -23,7 +24,7 @@ PP Clash does not provide proxy nodes or subscription services. Prepare your own
 
 macOS 13.5+ (Intel / Apple silicon), Windows (x64 / ARM64), Linux (.deb / .rpm / .AppImage).
 
-macOS Intel, Windows x64 and Android ARM64 have been tested on hardware. Linux x64 has passed runtime verification, Linux ARM64 has been verified in QEMU, and Android x86_64 in an Android 15 emulator. Apple silicon and Windows ARM64 still need target-device testing; Linux ARM64 has not been tested on physical hardware.
+For v0.2.5, macOS Intel and Linux x64 packages passed app launch checks. Windows x64 and both Linux architectures passed bundled Node.js/Sub-Store service checks; Linux ARM64 used QEMU. Full Windows UI validation and target-device testing on Apple silicon and Windows ARM64 remain pending. Linux ARM64 has no physical-device test. See [Downloads](/en/download) for each architecture.
 
 Android supports 64-bit Android 7.0+ devices, with ARM64 and x86_64 APKs. Most phones use the `arm64-v8a` APK; choose `x86_64` for devices with that architecture. See the [Android Guide](/en/guide/android).
 
@@ -32,6 +33,8 @@ Android supports 64-bit Android 7.0+ devices, with ARM64 and x86_64 APKs. Most p
 - Proxy core: [mihomo](https://github.com/MetaCubeX/mihomo)
 - Built with: Tauri · Rust · React · TypeScript
 - License: [AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.html)
+
+See [About & Credits](/en/guide/about) for the main open-source components, third-party licenses and development resource support.
 
 ## Next steps
 

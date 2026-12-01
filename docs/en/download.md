@@ -18,14 +18,14 @@ PP Clash does not provide proxy nodes or subscription services. Please prepare y
 :::
 
 ::: tip Tested status
-macOS Intel, Windows x64 and Android ARM64 have been tested on hardware. Linux x64 has passed runtime verification, Linux ARM64 has been verified in QEMU, and Android x86_64 in an Android 15 emulator. Apple silicon and Windows ARM64 still need target-device testing; Linux ARM64 has not been tested on physical hardware.
+For v0.2.5, macOS Intel and Linux x64 packages passed app launch checks. Windows x64 and both Linux architectures passed bundled Node.js/Sub-Store service checks; Linux ARM64 used QEMU. Full Windows UI validation and target-device testing on Apple silicon and Windows ARM64 remain pending. Linux ARM64 has no physical-device test. See the [Android Guide](/en/guide/android) for this release's targeted checks and upgrade validation.
 :::
 
 ::: info Android release
-Android supports 64-bit Android 7.0+ devices. v0.2.4 also includes Sub-Store and encrypted WebDAV backups. Most phones use the `arm64-v8a` APK; choose `x86_64` for devices with that architecture. See the [Android Guide](/en/guide/android).
+Android supports 64-bit Android 7.0+ devices and includes Sub-Store and encrypted WebDAV backups. Most phones use the `arm64-v8a` APK; choose `x86_64` for devices with that architecture. See the [Android Guide](/en/guide/android).
 :::
 
-Get the installer and `SHA256SUMS` from the same release; see [Verify a download](/en/guide/install#verify-download). Read about this update in the [v0.2.4 release notes](/en/guide/changelog).
+Get the installer and `SHA256SUMS` from the same release; see [Verify a download](/en/guide/install#verify-download). Read the [v0.2.5 release notes](/en/guide/changelog). If PP Clash is already installed, follow [App Updates](/en/guide/update) to read release notes, download and confirm installation.
 
 ## First launch on macOS
 

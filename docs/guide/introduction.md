@@ -2,7 +2,7 @@
 
 PP Clash 是一款免费的桌面与 Android 代理客户端，用于管理 [mihomo](https://github.com/MetaCubeX/mihomo) 订阅、代理分组和流量路由。
 
-v0.2.4 新增完整 Sub-Store 订阅处理与 WebDAV 加密备份。多个代理分组可以分别选择节点，支持规则、全局和直连模式。桌面端通过系统代理或 TUN 接管流量，Android 通过系统 VPN 连接，订阅用量与连接记录随时可查。
+桌面与 Android 均内置完整 Sub-Store 订阅处理与 WebDAV 加密备份。多个代理分组可以分别选择节点，支持规则、全局和直连模式。桌面端通过系统代理或 TUN 接管流量，Android 通过系统 VPN 连接，订阅用量与连接记录随时可查。
 
 ## 核心能力
 
@@ -13,6 +13,7 @@ v0.2.4 新增完整 Sub-Store 订阅处理与 WebDAV 加密备份。多个代理
 - **订阅组合** — 桌面与 Android 内置 [Sub-Store](/guide/sub-store)，合并来源、筛选与重命名节点，预览后加入应用或导出
 - **加密备份** — 将订阅、节点选择、覆写与 Sub-Store 数据备份到自己的 WebDAV 服务器，恢复前可预览，见[备份与恢复](/guide/backup)
 - **桌面进阶工具** — 管理内核版本、编辑 YAML / JavaScript [覆写配置](/guide/override)
+- **应用更新** — 查看发布说明、下载进度、速度和校验状态，收起窗口后继续下载；校验通过再确认安装，见[应用更新](/guide/update)
 - **安全防护** — 默认配置包含加密 DNS、Fake-IP 与规则模式下的 STUN 阻断，桌面端可检测 WebRTC，见[安全防护](/guide/security)
 
 ::: danger 请自行准备节点
@@ -23,7 +24,7 @@ PP Clash 不提供代理节点或订阅服务。使用前请自行准备订阅�
 
 macOS 13.5+（Intel / Apple 芯片）、Windows（x64 / ARM64）、Linux（.deb / .rpm / .AppImage）。
 
-macOS Intel、Windows x64 与 Android ARM64 已完成实机测试；Linux x64 已完成运行验证，Linux ARM64 已在 QEMU 中验证，Android x86_64 已在 Android 15 模拟器验证。Apple 芯片、Windows ARM64 仍待目标设备运行测试；Linux ARM64 尚无物理设备测试。
+v0.2.5 的 macOS Intel、Linux x64 安装包已通过应用启动检查；Windows x64 与 Linux 双架构已通过包内 Node.js/Sub-Store 服务检查，其中 Linux ARM64 使用 QEMU。完整 Windows 应用界面、Apple 芯片与 Windows ARM64 目标设备运行仍待验证，Linux ARM64 尚无物理设备测试。各架构状态见[下载页](/download)。
 
 Android 支持 7.0+ 的 64 位设备，提供 ARM64 与 x86_64 APK。多数手机选择 `arm64-v8a` APK；`x86_64` 适用于对应架构设备。详见 [Android 使用指南](/guide/android)。
 
@@ -32,6 +33,8 @@ Android 支持 7.0+ 的 64 位设备，提供 ARM64 与 x86_64 APK。多数手�
 - 代理核心：[mihomo](https://github.com/MetaCubeX/mihomo)
 - 应用构建：Tauri · Rust · React · TypeScript
 - 许可证：[AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.html)
+
+主要开源组件、第三方许可与开发资源支持见[关于与致谢](/guide/about)。
 
 ## 下一步
 

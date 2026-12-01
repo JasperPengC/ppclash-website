@@ -18,7 +18,7 @@ layout: home
     </div>
   </div>
   <div class="stage-footnote">
-    <span>v0.2.4 · macOS · Windows · Linux · Android</span>
+    <span>v0.2.5 · macOS · Windows · Linux · Android</span>
     <span>不提供代理节点或订阅服务，请自行准备订阅</span>
     <span>免费开源 · 开发预览截图，使用演示数据</span>
   </div>
@@ -128,7 +128,7 @@ layout: home
       </details>
       <details>
         <summary>支持哪些平台与架构？</summary>
-        <div class="pp-faq-a">支持 macOS 13.5+、Windows、Linux 与 Android 7.0+。macOS Intel、Windows x64 和 Android ARM64 已实机验证；Linux x64 已运行验证，Linux ARM64 已在 QEMU 中验证，Android x86_64 已在 Android 15 模拟器验证。其余目标设备状态见<a href="download.html">下载页</a>。</div>
+        <div class="pp-faq-a">支持 macOS 13.5+、Windows、Linux 与 Android 7.0+。v0.2.5 的 macOS Intel 与 Linux x64 已通过应用启动检查，Android 已完成真机弹窗专项和模拟器覆盖升级验证。Windows x64 已检查包内 Sub-Store 服务，完整界面仍待验收。各架构状态见<a href="download.html">下载页</a>。</div>
       </details>
       <details>
         <summary>macOS 首次打开被拦截怎么办？</summary>
@@ -150,6 +150,7 @@ layout: home
       <div class="pp-footer-links">
         <a href="download.html">下载</a>
         <a href="guide/introduction.html">文档</a>
+        <a href="guide/about.html">关于与致谢</a>
         <a href="https://github.com/JasperPengC/pp-clash" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>

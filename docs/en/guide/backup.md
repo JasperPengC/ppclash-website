@@ -1,6 +1,6 @@
 # Backup & Restore
 
-In v0.2.4, PP Clash can encrypt subscriptions, node selections, overrides and Sub-Store data and upload them to your own WebDAV server. Both desktop and Android can create backups, browse history and preview content before restoring.
+Since v0.2.4, PP Clash supports encrypting subscriptions, node selections, overrides and Sub-Store data and uploading them to your own WebDAV server. Both desktop and Android can create backups, browse history and preview content before restoring.
 
 Backups do not provide live sync. Another device must read a backup and confirm a restore before applying its data.
 

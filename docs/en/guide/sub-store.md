@@ -1,6 +1,6 @@
 # Sub-Store Collections
 
-PP Clash v0.2.4 includes the full Sub-Store service on desktop and Android. Combine subscription sources, filter and rename nodes, run processors, then add the result to the app or export a file.
+Since v0.2.4, PP Clash includes the full Sub-Store service on desktop and Android. Combine subscription sources, filter and rename nodes, run processors, then add the result to the app or export a file.
 
 If you already have a usable Clash / mihomo configuration, import it directly in [Subscriptions](/en/guide/subscription). Use Sub-Store when you need to organize multiple sources or change node names.
 
@@ -45,4 +45,4 @@ Move sources, collections and processor settings between devices with [WebDAV en
 
 - [Subscriptions & Groups](/en/guide/subscription)
 - [Backup & Restore](/en/guide/backup)
-- [v0.2.4 release notes](/en/guide/changelog)
+- [v0.2.5 release notes](/en/guide/changelog)

@@ -18,14 +18,14 @@ PP Clash 不提供代理节点或订阅服务，请自行准备订阅或配置�
 :::
 
 ::: tip 实测状态
-macOS Intel、Windows x64 与 Android ARM64 已完成实机测试；Linux x64 已完成运行验证，Linux ARM64 已在 QEMU 中验证，Android x86_64 已在 Android 15 模拟器验证。Apple 芯片、Windows ARM64 仍待目标设备运行测试；Linux ARM64 尚无物理设备测试。
+v0.2.5 的 macOS Intel、Linux x64 安装包已通过应用启动检查；Windows x64 与 Linux 双架构已通过包内 Node.js/Sub-Store 服务检查，其中 Linux ARM64 使用 QEMU。完整 Windows 应用界面、Apple 芯片与 Windows ARM64 目标设备运行仍待验证，Linux ARM64 尚无物理设备测试。Android 的本版专项与升级验证见 [Android 使用指南](/guide/android)。
 :::
 
 ::: info Android 正式版
-Android 支持 7.0+ 的 64 位设备，v0.2.4 同样提供 Sub-Store 与 WebDAV 加密备份。多数手机选择 `arm64-v8a` APK；`x86_64` 适用于对应架构设备。详见 [Android 使用指南](/guide/android)。
+Android 支持 7.0+ 的 64 位设备，内置 Sub-Store 与 WebDAV 加密备份。多数手机选择 `arm64-v8a` APK；`x86_64` 适用于对应架构设备。详见 [Android 使用指南](/guide/android)。
 :::
 
-安装包与 `SHA256SUMS` 应来自同一 Release，校验方法见[下载校验](/guide/install#verify-download)。本次变化见 [v0.2.4 版本更新](/guide/changelog)。
+安装包与 `SHA256SUMS` 应来自同一 Release，校验方法见[下载校验](/guide/install#verify-download)。本次变化见 [v0.2.5 版本更新](/guide/changelog)。已有应用可按[应用更新](/guide/update)查看发布说明、下载并确认安装。
 
 ## macOS 首次打开
 
