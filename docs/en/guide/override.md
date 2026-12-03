@@ -1,6 +1,6 @@
 # Overrides
 
-Overrides (覆写) are an advanced desktop feature. The app builds a base config from the **subscription** (nodes, groups, rules) and its **built-in security policy**, applies overrides **in list order**, then passes the result to mihomo. Use them to add rules, update named groups and change configuration fields.
+Overrides (覆写) modify the configuration sent to the desktop core. The app builds a base config from the **subscription** (nodes, groups, rules) and its **built-in security policy**, applies overrides **in list order**, then passes the result to mihomo. Use them to add rules, update named groups and change configuration fields.
 
 The 配置覆写 (Overrides) page supports multiple override files, each independently enabled or disabled; disabled files are skipped during merging.
 
@@ -106,9 +106,9 @@ for (const g of config['proxy-groups'] || []) {
 const current = '{{CURRENT_NODE}}';
 
 config.rules = (config.rules || []).filter(
-  (rule) => !rule.toLowerCase().startsWith('domain-suffix,openai.com,')
+  (rule) => !rule.toLowerCase().startsWith('domain-suffix,example.com,')
 );
-config.rules.push(`DOMAIN-SUFFIX,openai.com,${current}`);
+config.rules.push(`DOMAIN-SUFFIX,example.com,${current}`);
 ```
 
 ::: warning Mind the rule order

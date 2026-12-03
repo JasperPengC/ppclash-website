@@ -5,10 +5,10 @@ layout: home
 <section class="pp-slide pp-slide-hero" id="top">
   <div class="pp-hero">
     <div class="pp-hero-copy" data-reveal>
-      <h2 class="pp-display">Every connection, <span class="pp-tone">on your terms</span></h2>
-      <p class="pp-hero-sub">Combine subscriptions, switch nodes and track traffic. Keep an encrypted backup on your own server. One client for desktop and Android.</p>
+      <h1 class="pp-display">Manage configs.<br /><span class="pp-tone">Check connections.</span></h1>
+      <p class="pp-hero-sub">An open-source mihomo client for desktop and Android, with subscription management, routing rules and encrypted WebDAV backups.</p>
       <div class="pp-hero-cta">
-        <a class="pp-btn pp-btn-brand" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download PP Clash — free</a>
+        <a class="pp-btn pp-btn-brand" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download PP Clash</a>
         <a class="pp-btn pp-btn-ghost" href="guide/introduction.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/></svg>Read the docs</a>
       </div>
     </div>
@@ -18,9 +18,9 @@ layout: home
     </div>
   </div>
   <div class="stage-footnote">
-    <span>v0.2.5 · macOS · Windows · Linux · Android</span>
+    <span>v0.2.6 · macOS · Windows · Linux · Android</span>
     <span>Does not provide proxy nodes or subscription services</span>
-    <span>Free & open source · Development preview with sample data</span>
+    <span>v0.2.4 development preview · sample data</span>
   </div>
 </section>
 <nav class="pp-rail" aria-label="Section navigation">
@@ -32,9 +32,9 @@ layout: home
 <section class="pp-slide pp-slide-cinema" id="routing">
   <div class="pp-section">
     <div class="pp-route-head" data-reveal>
-      <h2 class="pp-display">Routing, <span class="pp-tone">made visible</span></h2>
+      <h2 class="pp-display">Choose <span class="pp-tone">a routing mode</span></h2>
       <p class="pp-lead">Switch between Rule, Global and Direct. Desktop uses System Proxy or TUN, while Android connects through the system VPN. The demo below shows traffic flow for each mode.</p>
-      <span class="pp-live"><i aria-hidden="true"></i>INTERACTIVE · demo data</span>
+      <span class="pp-live"><i aria-hidden="true"></i>Interactive demo · simulated data</span>
     </div>
     <div data-reveal style="--rv-d: 120ms">
       <RoutingDemo />
@@ -44,7 +44,7 @@ layout: home
 <section class="pp-slide pp-slide-flow" id="local">
   <div class="pp-section">
     <div class="pp-feat-head" data-reveal>
-      <h2 class="pp-display">Your subscriptions. <span class="pp-tone">Your backups.</span></h2>
+      <h2 class="pp-display">Organize configs. <span class="pp-tone">Save backups.</span></h2>
       <p class="pp-lead">Sub-Store processes subscriptions locally. WebDAV stores encrypted backups on your own server. Both work on desktop and Android.</p>
     </div>
     <div class="pp-feat-grid rev">
@@ -68,9 +68,9 @@ layout: home
         <div class="pp-list-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <div>
-            <h3>Security &amp; logs</h3>
-            <p>Default configs include encrypted DNS, Fake-IP and STUN blocking in Rule mode. Desktop adds WebRTC checks; connection and log records are available in their respective views.</p>
-            <a href="guide/security.html">Security<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+            <h3>Network diagnostics &amp; logs</h3>
+            <p>View connections, logs and DNS / STUN rules. Desktop diagnostics explain third-party requests before running. Automatic checks are off by default.</p>
+            <a href="guide/security.html">Network policy &amp; checks<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
@@ -92,7 +92,7 @@ layout: home
       <div class="pp-tile" data-reveal>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
         <h3>Open source</h3>
-        <p>Source code for published versions is available to read, review and build.</p>
+        <p>Releases include corresponding source, build instructions and third-party licenses.</p>
         <span class="pp-mono">AGPL-3.0-only</span>
       </div>
       <div class="pp-tile" data-reveal style="--rv-d: 80ms">
@@ -102,10 +102,10 @@ layout: home
         <span class="pp-mono">mihomo core</span>
       </div>
       <div class="pp-tile" data-reveal style="--rv-d: 160ms">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-        <h3>Free, no tiers</h3>
-        <p>Every feature equally open — no paywall, no subscription.</p>
-        <span class="pp-mono">free forever</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>
+        <h3>Project scope</h3>
+        <p>The project provides the client software and documentation. It does not operate or recommend nodes or subscription services.</p>
+        <a class="pp-mono" href="guide/about.html">Project policy &amp; feedback</a>
       </div>
     </div>
   </div>
@@ -119,20 +119,20 @@ layout: home
         <a class="pp-btn pp-btn-brand" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Go to downloads</a>
         <a class="pp-btn pp-btn-ghost" href="guide/quick-start.html">Quick start</a>
       </div>
-      <p class="pp-close-note">macOS builds are locally signed but not yet notarized; on first open use System Settings → Privacy &amp; Security → Open Anyway.</p>
+      <p class="pp-close-note">macOS builds are not notarized by Apple. Check the source and checksum first; see the <a href="guide/install.html#macos">installation guide</a>.</p>
     </div>
     <div class="pp-faq" data-reveal style="--rv-d: 100ms">
       <details>
-        <summary>Does PP Clash provide free nodes or subscriptions?</summary>
-        <div class="pp-faq-a">No. PP Clash is a management tool for subscriptions and routing; it ships no proxy nodes or subscription services. Prepare your own subscription link or config before use.</div>
+        <summary>What do I need before using the client?</summary>
+        <div class="pp-faq-a">Use a configuration file or subscription you are authorized to use, and follow applicable laws and network-access requirements. PP Clash is a client; the project does not operate, sell, distribute or recommend nodes or subscriptions. See <a href="guide/about.html">About &amp; Open Source</a>.</div>
       </details>
       <details>
         <summary>Which platforms and architectures are supported?</summary>
-        <div class="pp-faq-a">Supports macOS 13.5+, Windows, Linux and Android 7.0+. In v0.2.5, macOS Intel and Linux x64 passed app launch checks. Android passed targeted hardware dialog checks and an emulator in-place upgrade. Windows x64 passed bundled Sub-Store checks; full UI validation is pending. See <a href="download.html">Downloads</a> for each architecture.</div>
+        <div class="pp-faq-a">Supports macOS 13.5+, Windows, Linux and Android 7.0+. v0.2.6 installers are available. Existing device runtime records describe v0.2.5; see <a href="download.html">Downloads</a> for architecture requirements and validation scope.</div>
       </details>
       <details>
         <summary>macOS blocks the first open — what now?</summary>
-        <div class="pp-faq-a">Builds are locally signed, not yet notarized: open System Settings → Privacy &amp; Security and click Open Anyway.</div>
+        <div class="pp-faq-a">Builds are not notarized by Apple. Check the release repository and SHA-256 first. If you trust this release, follow the <a href="guide/install.html#macos">installation guide</a> to decide whether to allow it.</div>
       </details>
       <details>
         <summary>System proxy vs TUN — what's the difference?</summary>
@@ -140,17 +140,18 @@ layout: home
       </details>
       <details>
         <summary>Where do my config and data live?</summary>
-        <div class="pp-faq-a">Everyday data stays on your device. Optional WebDAV backups upload encrypted data to your own server, on desktop and Android. Preview the content before restoring. See <a href="guide/backup.html">Backup &amp; Restore</a>.</div>
+        <div class="pp-faq-a">Config and logs are stored locally; ordinary local files are not all encrypted. Optional WebDAV backups are encrypted before upload to your server. Subscriptions, diagnostics and updates contact their respective services. See the <a href="guide/privacy.html">client privacy guide</a>.</div>
       </details>
     </div>
   </div>
   <footer class="pp-footer">
     <div class="pp-footer-inner">
-      <span class="pp-footer-copy">© 2026 PP Clash · AGPL-3.0-only</span>
+      <span class="pp-footer-copy">© 2026 PP Clash · Client: AGPL-3.0-only</span>
       <div class="pp-footer-links">
         <a href="download.html">Download</a>
         <a href="guide/introduction.html">Docs</a>
-        <a href="guide/about.html">About &amp; Credits</a>
+        <a href="guide/privacy.html">Privacy</a>
+        <a href="guide/about.html">About &amp; Open Source</a>
         <a href="https://github.com/JasperPengC/pp-clash" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>

@@ -45,4 +45,4 @@ Sub-Store 处理脚本在本地 Node.js 服务中运行，具有文件与网络�
 
 - [订阅与分组](/guide/subscription)
 - [备份与恢复](/guide/backup)
-- [v0.2.5 版本更新](/guide/changelog)
+- [v0.2.6 版本更新](/guide/changelog)

@@ -5,8 +5,8 @@
 On desktop, switch modes at the top right of the window or in the quick panel. On Android, use the top of the overview:
 
 - **Rule**: forward according to the subscription's routing rules (recommended);
-- **Global**: send all traffic through the proxy;
-- **Direct**: connect everything directly.
+- **Global**: send traffic captured by the core through the proxy;
+- **Direct**: connect traffic captured by the core directly.
 
 ## Desktop System Proxy and TUN
 
@@ -14,13 +14,13 @@ The two takeover modes have independent switches: with TUN on, the app blocks tu
 
 | | System proxy | TUN |
 | --- | --- | --- |
-| Scope | System-proxy traffic | All traffic (per the actual interface and stack state) |
-| UDP | Not taken over | Taken over |
+| Scope | Apps that follow system proxy settings | TCP and UDP routed through the virtual interface |
+| UDP | Not taken over | Can be captured, depending on routing |
 | Typical case | Everyday browsing | Apps that need UDP, such as WebRTC |
 
-The system proxy shows its real listening port; TUN shows the actual network interface and stack state, and displays "unconfirmed" when reading fails instead of inventing state.
+The system proxy shows its real listening port; TUN shows the actual network interface and stack state, and displays "unconfirmed" when reading fails. Capture depends on the interface, stack and routing. Enabling TUN does not establish that every app or network path uses the proxy.
 
-::: tip Need UDP through the proxy?
+::: tip UDP routing scope
 The system proxy does not take over UDP. To route UDP traffic used by WebRTC and similar protocols, enable TUN.
 :::
 
@@ -28,14 +28,14 @@ The system proxy does not take over UDP. To route UDP traffic used by WebRTC and
 
 Android captures traffic through the system VPN service. Tap the connection button on Overview and allow the VPN request. Traffic is routed according to the selected outbound mode. Tap the same button to disconnect. See [Android Guide](/en/guide/android) for first-time setup.
 
-## A stable exit comes first
+## Node selection and failover
 
-- Speed tests never switch nodes; a single site failing or a 403/429 does not trigger an IP change;
+- Speed tests never switch nodes; a single site failing or a 403/429 does not trigger a node switch;
 - Conservative background failover follows the established rules (two minutes, two sites × three rounds, ten-minute cooldown);
 - Pinned nodes always win; confirm the connection state on the overview's current node and latency.
 
-## Boundaries of routing rules
+## Reading group and node information
 
-- Groups and rules come from your subscription; the app never guesses business meaning from names and silently rewrites them;
-- A selected reference path is not the physical forwarding chain, and an intermediate node is not the final exit;
-- When the source or runtime state is insufficient, it shows "unknown" rather than a fabricated global node.
+- Group names and rules come from your subscription; the app does not change routing based on group names;
+- Node references show selection relationships, not the complete path taken by traffic;
+- If the configuration or runtime state cannot identify the current exit, the app shows "Unknown".

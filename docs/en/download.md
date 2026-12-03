@@ -4,7 +4,7 @@ title: Download
 
 # Download PP Clash
 
-The desktop and Android installers below are read automatically from the latest GitHub release. Pick the one that matches your operating system and CPU architecture:
+Choose the installer for your operating system and CPU architecture. Downloads are hosted on GitHub Releases.
 
 <ReleaseDownloads />
 
@@ -13,23 +13,23 @@ The desktop and Android installers below are read automatically from the latest 
 <a class="VPButton medium alt" href="guide/quick-start.html">Quick start guide</a>
 </div>
 
-::: danger Bring your own nodes
-PP Clash does not provide proxy nodes or subscription services. Please prepare your own subscription or configuration file.
+::: info Prepare your configuration
+PP Clash provides no nodes or subscriptions. Use configurations you are authorized to use and follow applicable laws and network-access requirements. See [Project scope](/en/guide/about#usage).
 :::
 
-::: tip Tested status
-For v0.2.5, macOS Intel and Linux x64 packages passed app launch checks. Windows x64 and both Linux architectures passed bundled Node.js/Sub-Store service checks; Linux ARM64 used QEMU. Full Windows UI validation and target-device testing on Apple silicon and Windows ARM64 remain pending. Linux ARM64 has no physical-device test. See the [Android Guide](/en/guide/android) for this release's targeted checks and upgrade validation.
+::: info Verification records
+v0.2.6 provides platform installers. App launch, service and Android upgrade records in its release notes still describe v0.2.5; no new device runtime validation records are published for this release. See [Release Notes](/en/guide/changelog) for the earlier scope, which does not establish validation of the current packages.
 :::
 
 ::: info Android release
 Android supports 64-bit Android 7.0+ devices and includes Sub-Store and encrypted WebDAV backups. Most phones use the `arm64-v8a` APK; choose `x86_64` for devices with that architecture. See the [Android Guide](/en/guide/android).
 :::
 
-Get the installer and `SHA256SUMS` from the same release; see [Verify a download](/en/guide/install#verify-download). Read the [v0.2.5 release notes](/en/guide/changelog). If PP Clash is already installed, follow [App Updates](/en/guide/update) to read release notes, download and confirm installation.
+Get the installer and `SHA256SUMS` from the same release; see [Verify a download](/en/guide/install#verify-download). Read the [v0.2.6 release notes](/en/guide/changelog). If PP Clash is already installed, follow [App Updates](/en/guide/update) to read release notes, download and confirm installation.
 
 ## First launch on macOS
 
-macOS 13.5 or later is required. The current build is signed locally and not yet notarized by Apple. If the system blocks the first launch:
+macOS 13.5 or later is required. The current build is signed locally and not yet notarized by Apple. Check the release repository and [verify the download](/en/guide/install#verify-download) first. If you trust the release and the system blocks the first launch, you can choose to:
 
 1. Open "System Settings → Privacy & Security";
 2. Find PP Clash in the security notice and click "Open Anyway".

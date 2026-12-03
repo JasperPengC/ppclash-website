@@ -22,7 +22,7 @@
   --pp-border-strong: #c6cfda;
   --pp-text-1: #1d2430;
   --pp-text-2: #626b7a;
-  --pp-text-3: #8a94a3;
+  --pp-text-3: #687385;
   --pp-accent: #3568e8;
   --pp-accent-strong: #2457d3;
   --pp-accent-hover: #2457d3;
@@ -94,7 +94,7 @@
   --pp-border-strong: #3d4757;
   --pp-text-1: #f1f3f7;
   --pp-text-2: #a3adbc;
-  --pp-text-3: #737f92;
+  --pp-text-3: #96a2b5;
   --pp-accent: #78a0ff;
   --pp-accent-strong: #91b0ff;
   --pp-accent-hover: #91b0ff;
@@ -157,22 +157,12 @@ html {
   scrollbar-width: none;
 }
 
-/* 全站浮动非占位滚动条：原生全部隐藏（含代码块 / 表格 / 侧栏），
-   由 .pp-scrollbar 覆盖层统一接管 */
-.vp-doc div[class*='language-'],
-.vp-doc .table-wrapper,
-.vp-doc .shiki,
+/* 内部滚动区不由窗口覆盖条控制，保留横向与侧栏滚动提示。 */
+.vp-doc div[class*='language-'] pre,
+.vp-doc table,
 .VPSidebar {
-  scrollbar-width: none;
-}
-
-.vp-doc div[class*='language-']::-webkit-scrollbar,
-.vp-doc .table-wrapper::-webkit-scrollbar,
-.vp-doc .shiki::-webkit-scrollbar,
-.VPSidebar::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pp-border-strong) transparent;
 }
 
 /* ---------- macOS 式覆盖滚动条 ---------- */
@@ -203,6 +193,7 @@ html {
   background: rgb(99 111 133 / 48%);
   pointer-events: auto;
   cursor: default;
+  touch-action: none;
   will-change: transform;
   transition: background 0.2s var(--vp-ease-out);
 }
@@ -516,7 +507,7 @@ html.pp-nav-over-dark .pp-nav-logo .pp-img-dark {
 /* ---------- 本地搜索按钮 ---------- */
 
 .VPNavBarSearch .DocSearch-Button {
-  height: 38px;
+  height: var(--pp-control-standard);
   padding: 0 12px;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -537,18 +528,33 @@ html.pp-nav-over-dark .pp-nav-logo .pp-img-dark {
 
 .VPNavBarSearch .DocSearch-Button-Keys {
   display: flex;
+  align-items: center;
   gap: 4px;
+  margin-left: 4px;
 }
 
-.VPNavBarSearch .DocSearch-Button-Key {
+.VPNavBarSearch .DocSearch-Button .DocSearch-Button-Key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  margin: 0;
   border: 1px solid var(--pp-border);
   background: var(--pp-fill);
-  border-radius: 6px;
+  border-radius: 4px;
   box-shadow: none;
-  color: var(--pp-text-3);
+  color: var(--pp-text-2);
   font-family: var(--vp-font-family-mono);
-  font-size: 10px;
-  padding: 2px 5px;
+  font-size: 12px;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.VPNavBarSearch .DocSearch-Button .DocSearch-Button-Key:first-child::after {
+  font-size: 12px;
+  line-height: 1;
+  color: inherit;
 }
 
 html.pp-nav-over-dark .VPNavBarSearch .DocSearch-Button {
@@ -1178,6 +1184,37 @@ html.pp-nav-over-dark .pp-theme-btn:hover {
   margin: 20px 0;
 }
 
+.pp-dl-check {
+  margin-bottom: 20px;
+}
+
+.vp-doc .pp-dl-check p {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--pp-text-2);
+}
+
+.pp-dl-refresh {
+  min-height: var(--pp-control-standard);
+  padding: 8px 16px;
+  border: 1px solid var(--pp-border);
+  border-radius: 999px;
+  background: var(--pp-fill);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pp-dl-refresh:hover:enabled {
+  background: var(--pp-fill-strong);
+}
+
+.pp-dl-refresh:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .pp-dl-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1268,7 +1305,7 @@ html.pp-nav-over-dark .pp-theme-btn:hover {
 
 .pp-dl-status {
   font-size: 12.5px;
-  color: var(--pp-text-3);
+  color: var(--pp-text-2);
 }
 
 .pp-dl-status.ok {
@@ -1349,9 +1386,25 @@ html.pp-nav-over-dark .pp-theme-btn:hover {
 /* 平板宽度：横排导航仍在（<768 才换汉堡），英文标签较长，收紧间距并收起快捷键提示 */
 @media (max-width: 1200px) {
   .VPNavBarSearch .DocSearch-Button {
-    width: 38px;
+    width: var(--pp-control-standard);
+    justify-content: center;
     padding: 0;
     background: transparent;
+  }
+
+  .VPNavBarSearch .DocSearch-Search-Icon {
+    top: 0;
+    margin: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  html.pp-nav-over-dark .VPNavBarSearch .DocSearch-Button {
+    background: transparent;
+  }
+
+  html.pp-nav-over-dark .VPNavBarSearch .DocSearch-Button:hover {
+    background: rgba(255, 255, 255, 0.1);
   }
 
   .VPNavBarSearch .DocSearch-Button-Placeholder,
@@ -1412,6 +1465,20 @@ html.pp-nav-over-dark .pp-theme-btn:hover {
   .vp-doc h2 {
     font-size: 22px;
     margin-top: 40px;
+  }
+}
+
+@media (max-width: 374px) {
+  .pp-nav-extras .pp-gh {
+    display: none;
+  }
+
+  .pp-nav-extras {
+    margin-left: 0;
+  }
+
+  .VPNavBar .content-body {
+    gap: 8px;
   }
 }
 

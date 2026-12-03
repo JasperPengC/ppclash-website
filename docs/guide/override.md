@@ -1,6 +1,6 @@
 # 覆写配置
 
-覆写（Override）是 PP Clash 桌面端的进阶能力：应用先把**订阅内容**（节点、分组、规则）和**内置安全策略**合成基础配置，然后**按列表顺序逐份应用覆写**，最后交给 mihomo 内核。可用于添加规则、更新同名分组和调整配置字段。
+覆写（Override）用于修改桌面端交给内核的配置：应用先把**订阅内容**（节点、分组、规则）和**内置安全策略**合成基础配置，然后**按列表顺序逐份应用覆写**，最后交给 mihomo 内核。可用于添加规则、更新同名分组和调整配置字段。
 
 配置覆写页支持多份覆写文件，每份可以单独启用或停用；停用的文件不参与合并。
 
@@ -106,9 +106,9 @@ for (const g of config['proxy-groups'] || []) {
 const current = '{{CURRENT_NODE}}';
 
 config.rules = (config.rules || []).filter(
-  (rule) => !rule.toLowerCase().startsWith('domain-suffix,openai.com,')
+  (rule) => !rule.toLowerCase().startsWith('domain-suffix,example.com,')
 );
-config.rules.push(`DOMAIN-SUFFIX,openai.com,${current}`);
+config.rules.push(`DOMAIN-SUFFIX,example.com,${current}`);
 ```
 
 ::: warning 注意规则顺序

@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { GITHUB_REPO } from './repo'
+import { siteNotices } from './site-notices'
 
 // ============================================================================
 // ★★★ 部署前必改 / EDIT BEFORE DEPLOY ★★★
@@ -21,10 +22,12 @@ export default defineConfig({
   base: BASE,
   ignoreDeadLinks: false,
   cleanUrls: false,
+  vite: { plugins: [siteNotices()] },
   // 与自建三态开关共用存储键，保证首屏脚本与运行时一致。
   appearance: { storageKey: 'pp-appearance' },
 
   head: [
+    ['meta', { name: 'referrer', content: 'no-referrer' }],
     ['link', { rel: 'icon', href: withBase('/brand/favicon.ico'), sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: withBase('/brand/favicon-32.png') }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: withBase('/brand/apple-touch-icon.png') }],
@@ -41,6 +44,7 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        disableQueryPersistence: true,
         translations: {
           button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
           modal: {
@@ -59,7 +63,7 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       title: 'PP Clash',
-      description: '免费的 mihomo 客户端，支持订阅组合、节点管理、流量分流与 WebDAV 加密备份。适用于 macOS、Windows、Linux 与 Android。',
+      description: '开源 mihomo 客户端，用于配置管理、连接状态查看、流量分流与 WebDAV 加密备份。适用于 macOS、Windows、Linux 与 Android。',
       themeConfig: {
         nav: [
           { text: '文档', link: '/guide/introduction', activeMatch: '/guide/' },
@@ -85,7 +89,7 @@ export default defineConfig({
                 { text: '备份与恢复', link: '/guide/backup' },
                 { text: '接管与分流', link: '/guide/routing' },
                 { text: '覆写配置', link: '/guide/override' },
-                { text: '安全防护', link: '/guide/security' }
+                { text: '网络策略与诊断', link: '/guide/security' }
               ]
             },
             {
@@ -93,7 +97,8 @@ export default defineConfig({
               items: [
                 { text: '常见问题', link: '/guide/faq' },
                 { text: '版本更新', link: '/guide/changelog' },
-                { text: '关于与致谢', link: '/guide/about' }
+                { text: '隐私与网络诊断', link: '/guide/privacy' },
+                { text: '关于与开源', link: '/guide/about' }
               ]
             }
           ]
@@ -101,6 +106,12 @@ export default defineConfig({
         socialLinks: [{ icon: 'github', link: GITHUB_REPO }],
         outline: { level: [2, 3], label: '本页内容' },
         docFooter: { prev: '上一页', next: '下一页' },
+        notFound: {
+          title: '页面不存在',
+          quote: '请检查地址，或返回首页查找文档。',
+          linkLabel: '返回首页',
+          linkText: '返回首页'
+        },
         sidebarMenuLabel: '菜单',
         returnToTopLabel: '返回顶部',
         langMenuLabel: '切换语言',
@@ -110,6 +121,7 @@ export default defineConfig({
         search: {
           provider: 'local',
           options: {
+            disableQueryPersistence: true,
             translations: {
               button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
               modal: {
@@ -129,7 +141,7 @@ export default defineConfig({
       lang: 'en-US',
       title: 'PP Clash',
       description:
-        'A free mihomo client with subscription collections, traffic routing and encrypted WebDAV backups on macOS, Windows, Linux and Android.',
+        'An open-source mihomo client for configuration management, connection status, traffic routing and encrypted WebDAV backups on macOS, Windows, Linux and Android.',
       themeConfig: {
         nav: [
           { text: 'Docs', link: '/en/guide/introduction', activeMatch: '/en/guide/' },
@@ -155,7 +167,7 @@ export default defineConfig({
                 { text: 'Backup & Restore', link: '/en/guide/backup' },
                 { text: 'Takeover & Routing', link: '/en/guide/routing' },
                 { text: 'Overrides', link: '/en/guide/override' },
-                { text: 'Security', link: '/en/guide/security' }
+                { text: 'Network Policy & Checks', link: '/en/guide/security' }
               ]
             },
             {
@@ -163,7 +175,8 @@ export default defineConfig({
               items: [
                 { text: 'FAQ', link: '/en/guide/faq' },
                 { text: 'Release Notes', link: '/en/guide/changelog' },
-                { text: 'About & Credits', link: '/en/guide/about' }
+                { text: 'Privacy & Diagnostics', link: '/en/guide/privacy' },
+                { text: 'About & Open Source', link: '/en/guide/about' }
               ]
             }
           ]
@@ -171,12 +184,19 @@ export default defineConfig({
         socialLinks: [{ icon: 'github', link: GITHUB_REPO }],
         outline: { level: [2, 3], label: 'On this page' },
         docFooter: { prev: 'Previous', next: 'Next' },
+        notFound: {
+          title: 'Page not found',
+          quote: 'Check the address or return to the homepage to find the documentation.',
+          linkLabel: 'Go to homepage',
+          linkText: 'Go to homepage'
+        },
         darkModeSwitchLabel: 'Appearance',
         lightModeSwitchTitle: 'Switch to light theme',
         darkModeSwitchTitle: 'Switch to dark theme',
         search: {
           provider: 'local',
           options: {
+            disableQueryPersistence: true,
             translations: {
               button: { buttonText: 'Search docs', buttonAriaLabel: 'Search docs' },
               modal: {

@@ -1,6 +1,6 @@
 import { h } from 'vue'
 import type { Theme } from 'vitepress'
-import DefaultTheme from 'vitepress/theme'
+import DefaultTheme from 'vitepress/theme-without-fonts'
 import ThemeImage from './components/ThemeImage.vue'
 import RoutingDemo from './components/RoutingDemo.vue'
 import RevealOnScroll from './components/RevealOnScroll.vue'
@@ -29,6 +29,9 @@ const GitHubIcon = () =>
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
+    if (typeof window !== 'undefined') {
+      try { sessionStorage.removeItem('vitepress:local-search-filter') } catch { /* 存储可能被浏览器禁用。 */ }
+    }
     app.component('ThemeImage', ThemeImage)
     app.component('RoutingDemo', RoutingDemo)
     app.component('HeroPreview', HeroPreview)

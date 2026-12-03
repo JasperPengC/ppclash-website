@@ -1,15 +1,15 @@
 # App Updates
 
-The v0.2.5 update window shows full release notes, download progress, speed and SHA-256 verification status. Packages come from GitHub Releases, and you confirm installation after downloading.
+The update window shows full release notes, download progress, speed and SHA-256 verification status. Packages come from GitHub Releases, and you confirm installation after downloading.
 
-These steps describe the v0.2.5 interface. If an older version has different controls, follow [Download & Install](/en/guide/install) to update manually.
+These steps apply to the update interface introduced in v0.2.5 and retained in v0.2.6. If an older version has different controls, follow [Download & Install](/en/guide/install) to update manually.
 
 ## Check for a release
 
 - **Desktop:** open **Settings → App updates** (应用更新) and choose **Check for updates** (检查更新), or click the version at the bottom of the sidebar.
 - **Android:** open **More → Settings → App updates**, choose **Check for updates**, then open the new version's entry to see details.
 
-Both platforms offer **Check on launch** (启动时检查更新). New versions trigger a notice; they are not installed automatically.
+Both platforms enable **Check on launch** (启动时检查更新) by default; you can turn it off in Settings. New releases trigger a notice, not automatic installation. This control is separate from automatic network diagnostics; see [Privacy & Network Diagnostics](/en/guide/privacy).
 
 ## Download and install
 
@@ -38,12 +38,12 @@ For manual downloads, [verify the file](/en/guide/install#verify-download) again
 
 Install an APK with the same official signature and architecture over the existing app to retain subscriptions and settings. If signatures conflict, check the original installation source before uninstalling and losing data.
 
-An official v0.2.4 → v0.2.5 upgrade passed through the real app entry and system installer in the x86_64 emulator, retaining subscriptions and settings. This result applies to that test environment; follow system prompts on other devices.
+An official v0.2.4 → v0.2.5 upgrade passed through the real app entry and system installer in the x86_64 emulator, retaining subscriptions and settings. This result applies to those versions and that environment, not to v0.2.6 upgrade validation. Follow the system prompts during installation.
 
 Before an important migration, create a [WebDAV encrypted backup](/en/guide/backup) and confirm it uploaded successfully.
 
 ## Related guides
 
-- [v0.2.5 release notes](/en/guide/changelog)
+- [v0.2.6 release notes](/en/guide/changelog)
 - [Android Guide](/en/guide/android)
 - [Download & Install](/en/guide/install)

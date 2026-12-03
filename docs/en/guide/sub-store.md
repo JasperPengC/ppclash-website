@@ -45,4 +45,4 @@ Move sources, collections and processor settings between devices with [WebDAV en
 
 - [Subscriptions & Groups](/en/guide/subscription)
 - [Backup & Restore](/en/guide/backup)
-- [v0.2.5 release notes](/en/guide/changelog)
+- [v0.2.6 release notes](/en/guide/changelog)

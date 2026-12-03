@@ -16,7 +16,7 @@ const L = computed(() =>
         sys: 'System proxy',
         sysSub: 'TCP via system proxy',
         tun: 'TUN mode',
-        tunSub: 'All traffic incl. UDP',
+        tunSub: 'TCP and UDP routing',
         rMode: 'mode',
         rNode: 'node',
         rTake: 'takeover',
@@ -24,8 +24,8 @@ const L = computed(() =>
         topology: 'Traffic topology',
         group: 'Proxy nodes',
         groupChip: 'Proxy',
-        test: 'Test',
-        testing: 'Testing…',
+        test: 'Simulate test',
+        testing: 'Simulating…',
         device: 'This device',
         engine: 'Engine',
         engineSub: 'mihomo',
@@ -33,7 +33,7 @@ const L = computed(() =>
         directSub: 'no proxy',
         legendProxy: 'proxy',
         legendDirect: 'direct',
-        takeTun: 'TUN · all traffic (UDP incl.)',
+        takeTun: 'TUN · TCP / UDP',
         takeSys: 'System proxy · TCP only',
         takeNone: 'Not taken over',
         selectHint: 'Tap a node to select it'
@@ -47,7 +47,7 @@ const L = computed(() =>
         sys: '系统代理',
         sysSub: 'TCP 走系统代理',
         tun: 'TUN 模式',
-        tunSub: '全部流量，含 UDP',
+        tunSub: '接管 TCP 与 UDP',
         rMode: '模式',
         rNode: '节点',
         rTake: '接管',
@@ -55,8 +55,8 @@ const L = computed(() =>
         topology: '流量拓扑',
         group: '代理节点',
         groupChip: 'Proxy',
-        test: '测速',
-        testing: '测速中…',
+        test: '演示测速',
+        testing: '模拟中…',
         device: '本机',
         engine: '分流引擎',
         engineSub: 'mihomo',
@@ -64,7 +64,7 @@ const L = computed(() =>
         directSub: '不走代理',
         legendProxy: '代理',
         legendDirect: '直连',
-        takeTun: 'TUN · 全部流量（含 UDP）',
+        takeTun: 'TUN · TCP / UDP',
         takeSys: '系统代理 · 仅 TCP',
         takeNone: '未接管',
         selectHint: '点击节点即可选中'
@@ -77,9 +77,9 @@ const sysProxy = ref(false)
 const tun = ref(true)
 
 const nodes = [
-  { id: 'tokyo', zh: '东京 02', en: 'Tokyo 02', base: 68, proto: 'Trojan' },
-  { id: 'hk', zh: '香港 01', en: 'HK 01', base: 42, proto: 'VMess' },
-  { id: 'sg', zh: '新加坡 03', en: 'SG 03', base: 95, proto: 'Trojan' }
+  { id: 'tokyo', zh: '示例 A', en: 'Example A', base: 68, proto: 'Trojan' },
+  { id: 'hk', zh: '示例 B', en: 'Example B', base: 42, proto: 'VMess' },
+  { id: 'sg', zh: '示例 C', en: 'Example C', base: 95, proto: 'Trojan' }
 ]
 const lat = reactive<Record<string, number>>({ tokyo: 68, hk: 42, sg: 95 })
 const selected = ref('tokyo')
@@ -299,9 +299,7 @@ onBeforeUnmount(() => {
               @click="selectNode(n.id)"
             >
               <i class="pp-port input" :data-port="n.id" aria-hidden="true"></i>
-              <svg v-if="n.id === 'tokyo'" class="pp-flag" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" fill="#fff"/><circle cx="11" cy="7.5" r="4" fill="#bc002d"/></svg>
-              <svg v-else-if="n.id === 'hk'" class="pp-flag" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" fill="#de2910"/><g fill="#fff"><path d="M11 3.4c1.1 1.5 1.1 2.8 0 4.1-1.1-1.3-1.1-2.6 0-4.1z"/><path d="M11 3.4c1.1 1.5 1.1 2.8 0 4.1-1.1-1.3-1.1-2.6 0-4.1z" transform="rotate(72 11 7.5)"/><path d="M11 3.4c1.1 1.5 1.1 2.8 0 4.1-1.1-1.3-1.1-2.6 0-4.1z" transform="rotate(144 11 7.5)"/><path d="M11 3.4c1.1 1.5 1.1 2.8 0 4.1-1.1-1.3-1.1-2.6 0-4.1z" transform="rotate(216 11 7.5)"/><path d="M11 3.4c1.1 1.5 1.1 2.8 0 4.1-1.1-1.3-1.1-2.6 0-4.1z" transform="rotate(288 11 7.5)"/></g></svg>
-              <svg v-else class="pp-flag" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="7.5" fill="#ed2939"/><rect y="7.5" width="22" height="7.5" fill="#fff"/><circle cx="6" cy="3.8" r="2.5" fill="#fff"/><circle cx="7" cy="3.4" r="2.1" fill="#ed2939"/><g fill="#fff"><circle cx="9.4" cy="2.2" r=".55"/><circle cx="10.6" cy="3.2" r=".55"/><circle cx="10.1" cy="4.7" r=".55"/><circle cx="8.7" cy="4.7" r=".55"/><circle cx="8.2" cy="3.2" r=".55"/></g></svg>
+              <svg class="pp-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg>
               <span class="pp-node-meta">
                 <strong>{{ nodeName(n) }}</strong>
                 <span>{{ n.proto }}</span>

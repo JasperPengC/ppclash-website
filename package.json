@@ -5,13 +5,16 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "dev": "vitepress dev docs",
+    "dev": "vitepress dev docs --host 127.0.0.1",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs"
   },
   "devDependencies": {
-    "esbuild": "^0.21.5",
+    "esbuild": "0.25.12",
     "vitepress": "^1.6.3",
     "vue": "^3.5.13"
+  },
+  "overrides": {
+    "vite": "6.4.6"
   }
 }

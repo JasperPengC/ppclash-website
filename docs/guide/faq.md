@@ -2,11 +2,11 @@
 
 ## PP Clash 提供节点或订阅吗？
 
-不提供。PP Clash 不提供代理节点或订阅服务，请自行准备订阅链接或配置文件。
+不提供。PP Clash 是客户端，项目不运营、销售、分销或推荐代理节点与订阅服务。请自行准备订阅链接或配置文件，详见[关于与开源](/guide/about)。
 
 ## Android 版怎么下载？
 
-前往[下载页的 Android 安装包](/download#download-android)，多数手机选择 `arm64-v8a` APK。支持 Android 7.0+ 的 64 位设备；ARM64 已在 Android 13 真机验证，x86_64 已在 Android 15 模拟器验证；Android 7.0 与 16 KiB 页设备仍待运行验证。安装和 VPN 授权步骤见 [Android 使用指南](/guide/android)。
+前往[下载页的 Android 安装包](/download#download-android)，多数手机选择 `arm64-v8a` APK。支持 Android 7.0+ 的 64 位设备。已有的 Android 13 真机与 Android 15 模拟器记录属于 v0.2.5，不代表 v0.2.6 已完成运行验证；Android 7.0 与 16 KiB 页设备仍待运行验证。安装和 VPN 授权步骤见 [Android 使用指南](/guide/android)。
 
 ## Android 导入订阅一直等待怎么办？
 
@@ -14,7 +14,7 @@ Android 已内置分流数据库，并显示导入的当前阶段，首次导入
 
 ## macOS 打开被阻止怎么办？
 
-当前 macOS 安装包使用本地签名，尚未完成 Apple 公证。在“系统设置 → 隐私与安全性”中找到 PP Clash，选择“仍要打开”。详见[下载与安装](/guide/install#macos)。
+当前 macOS 安装包使用本地签名，尚未完成 Apple 公证。先核对发布仓库和 SHA-256，确认信任该版本后再决定是否允许打开。详见[下载与安装](/guide/install#macos)。
 
 ## Linux 提示缺少依赖？
 
@@ -22,15 +22,15 @@ Linux 需要 WebKitGTK 4.1 和 Ayatana AppIndicator。AppImage 仍使用系统�
 
 ## 系统代理和 TUN 有什么区别？
 
-桌面端系统代理只接管系统代理流量，不接管 UDP；TUN 接管全部流量（含 WebRTC 等 UDP）。两种接管各自独立开关；TUN 开启时应用会阻止再开启系统代理，需先关闭 TUN。Android 使用系统 VPN 服务接管流量。详见[接管与分流](/guide/routing)。
+桌面端系统代理接管遵循系统代理设置的应用流量，不接管 UDP；TUN 可接管经虚拟网卡路由的 TCP 与 UDP，实际范围取决于网卡、协议栈和路由。两种接管各自独立开关；TUN 开启时应用会阻止再开启系统代理，需先关闭 TUN。Android 使用系统 VPN 服务接管流量。详见[接管与分流](/guide/routing)。
 
 ## 测速后会自动切换到最快的节点吗？
 
-不会。稳定出口优先于最低延迟：测速只报告延迟，不切换节点；单站故障或 403/429 不会触发换 IP。
+不会。测速只报告延迟，不切换节点；单站故障或 403/429 不会触发节点切换。
 
 ## 分组名称为什么和说明里不一样？
 
-分组名称、结构和顺序完全由你的订阅配置决定，PP Clash 不写死名称，也不按名称猜测业务含义后自动更改。
+分组名称、结构和顺序完全由你的订阅配置决定，PP Clash 不会重新命名分组或根据分组名称自动修改规则。
 
 ## 如何备份和恢复数据？
 
@@ -56,10 +56,22 @@ Linux 需要 WebKitGTK 4.1 和 Ayatana AppIndicator。AppImage 仍使用系统�
 
 点击“重试安装”再次打开已校验的安装包；如果提示已打开但没有窗口，先检查系统安装提示，再选择“再次打开安装器”。手动下载的文件仍需校验，见[下载与安装](/guide/install#verify-download)。
 
-## PP Clash 是免费的吗？
+## 为什么首次检测会出现隐私提示？
 
-免费。功能按使用场景组织，不设收费层级。
+桌面端的出口 IP、服务连通性和 DNS / WebRTC 检测会访问第三方服务。v0.2.6 首次触发时先说明用途和接收方，提供“仅手动检测”和“允许自动检测”；自动检测默认关闭，关闭提示不会开始检测。之后可在“设置 → 诊断与日志 → 自动网络诊断”调整。Android 没有这项自动诊断开关，详见[隐私与网络诊断](/guide/privacy)。
+
+## 为什么 IP 网络类型或风险显示“未知”？
+
+查询服务没有提供对应信息时，客户端显示“未知”。它既不表示安全，也不表示存在风险；地区信息不能用来推断是否为住宅 IP 或低风险。
+
+## 源码和许可证附件也需要安装吗？
+
+日常使用只需下载适合设备的安装包。对应源码、源码清单和许可证附件用于阅读、校验或重建，内容见[对应源码与许可材料](/guide/about#source-materials)。
+
+## 软件如何获取，采用什么许可？
+
+发布版本可从[下载页](/download)获取，源码按 AGPL-3.0-only 提供。组件许可与对应源码见[关于与开源](/guide/about)。
 
 ## 使用了哪些开源组件？
 
-代理核心为 [mihomo](https://github.com/MetaCubeX/mihomo)，订阅处理使用 Sub-Store，应用基于 Tauri、Rust、React 与 TypeScript 构建。主要开源组件、第三方许可和开发资源支持见[关于与致谢](/guide/about)。
+代理核心为 [mihomo](https://github.com/MetaCubeX/mihomo)，订阅处理使用 Sub-Store，应用基于 Tauri、Rust、React 与 TypeScript 构建。主要开源组件、第三方许可和对应源码见[关于与开源](/guide/about)。

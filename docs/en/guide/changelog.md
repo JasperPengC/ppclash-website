@@ -2,6 +2,24 @@
 
 This page covers changes that affect use and upgrades. The [download page](/en/download) reads installers from the latest stable GitHub release.
 
+## v0.2.6 · Diagnostic choices and source delivery
+
+Released December 2, 2026. [Read the full GitHub release notes](https://github.com/JasperPengC/pp-clash/releases/tag/v0.2.6).
+
+### Network diagnostics and privacy
+
+Before the first optional desktop network diagnostic, the app explains third-party requests and the information involved. Automatic diagnostics are off by default. Choose manual or automatic checks, and turn automatic checks off in Settings at any time. Exit-IP and IP metadata queries now use HTTPS; missing network-type or risk information appears as **Unknown**. See [Privacy & Network Diagnostics](/en/guide/privacy). Android Overview does not offer this automatic diagnostic switch.
+
+### Source, licenses and feedback
+
+Installers include third-party licenses and notices. The release provides corresponding source, a source manifest and licenses as three separate assets, all covered by `SHA256SUMS`. GitHub's automatic repository snapshots do not replace the corresponding-source archive. See [About & Open Source](/en/guide/about#source-materials) for downloads and rebuilding.
+
+The README adds project policy, privacy, contribution and security-reporting links, and removes the development resource support list. The project provides a client and does not operate, sell, distribute or recommend proxy nodes or subscriptions.
+
+### Verification records
+
+v0.2.6 provides platform installers and source/license materials. The release notes' app launch, service and Android upgrade records still describe **v0.2.5**. No new v0.2.6 device runtime validation records were found; the earlier results do not establish validation of this release. Their original scope is preserved below.
+
 ## v0.2.5 · App updates and mobile dialogs
 
 Released December 1, 2026. [Read the full GitHub release notes](https://github.com/JasperPengC/pp-clash/releases/tag/v0.2.5).
@@ -12,7 +30,7 @@ The update window shows full release notes, download progress, speed and verific
 
 ### Mobile dialogs
 
-Dialogs use consistent centering within the visible area, safe margins and content scrolling. Actions remain reachable in landscape, after rotation and with the software keyboard open. The source README also adds open-source project details and development resource credits; see [About & Credits](/en/guide/about).
+Dialogs use consistent centering within the visible area, safe margins and content scrolling. Actions remain reachable in landscape, after rotation and with the software keyboard open. At the time, the source README also added open-source project details and development resource credits; the latter were removed in v0.2.6. See [About & Open Source](/en/guide/about) for current technical sources and licenses.
 
 ### Verification for this release
 

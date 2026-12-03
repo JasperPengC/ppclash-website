@@ -4,35 +4,34 @@ import { useData, withBase } from 'vitepress'
 import { data as built } from '../releases.data'
 import { GITHUB_RELEASES } from '../../repo'
 import {
-  RELEASE_API,
   detectPlatform,
+  fetchLatestRelease,
   getCachedRelease,
+  getInstallerVerification,
+  getReleaseMaterials,
   parseInstaller,
   preferRelease,
-  slimRelease,
   type Installer,
   type Platform,
   type ReleaseInfo
 } from '../release'
 
-// 下载列表：构建时的 Release 快照先渲染，挂载后再向 GitHub 取一次最新版本覆盖。
+// 先展示构建快照；只有用户点击检查时才从浏览器向 GitHub 发起请求。
 const { lang } = useData()
 const zh = computed(() => lang.value.startsWith('zh'))
 
 const release = ref<ReleaseInfo | null>(built)
 const os = ref<Platform | null>(null)
+const checking = ref(false)
+const checkState = ref<'idle' | 'success' | 'error'>('idle')
 
 const CACHE_KEY = 'pp-latest-release'
 
-// 依据 v0.2.5 发布说明，区分应用启动、服务检查和真机/模拟器专项。
-const VERIFICATION: Record<string, [string, string]> = {
-  'macos-x86_64': ['应用启动检查通过', 'App launch checked'],
-  'windows-amd64': ['Sub-Store 服务已检查 · 界面待验收', 'Sub-Store checked; UI pending'],
-  'android-arm64-v8a': ['Android 13 真机专项验证', 'Targeted Android 13 device checks'],
-  'android-x86_64': ['Android 15 模拟器验证', 'Verified in an Android 15 emulator'],
-  'linux-amd64': ['启动与服务检查通过', 'Launch & service checks passed'],
-  'linux-arm64': ['QEMU 服务检查 · 未实机测试', 'Service checks in QEMU; no hardware test']
-}
+const MATERIAL_NAME = {
+  source: ['对应源码', 'Corresponding source'],
+  manifest: ['源码清单', 'Source manifest'],
+  licenses: ['许可证与署名', 'Licenses & notices']
+} as const
 const PLATFORMS: Platform[] = ['macos', 'windows', 'linux', 'android']
 const PLATFORM_NAME: Record<Platform, string> = { macos: 'macOS', windows: 'Windows', linux: 'Linux', android: 'Android' }
 const ARCH_ORDER = ['aarch64', 'arm64-v8a', 'x86_64', 'amd64', 'arm64']
@@ -52,7 +51,7 @@ const sizeText = (bytes: number) => (bytes ? `${(bytes / 1048576).toFixed(1)} MB
 
 const groups = computed(() => {
   const installers = (release.value?.assets ?? [])
-    .map(parseInstaller)
+    .map(asset => parseInstaller(asset, release.value?.tag))
     .filter((a): a is Installer => a !== null)
   const order = os.value ? [os.value, ...PLATFORMS.filter((p) => p !== os.value)] : PLATFORMS
   return order
@@ -65,7 +64,7 @@ const groups = computed(() => {
         platform,
         rows: archs.map((arch) => ({
           arch,
-          verification: VERIFICATION[`${platform}-${arch}`],
+          verification: getInstallerVerification(release.value?.tag ?? '', platform, arch),
           files: mine
             .filter((a) => a.arch === arch)
             .sort((a, b) => EXT_ORDER.indexOf(a.ext) - EXT_ORDER.indexOf(b.ext))
@@ -76,6 +75,7 @@ const groups = computed(() => {
 })
 
 const checksum = computed(() => release.value?.assets.find((a) => a.name === 'SHA256SUMS'))
+const materials = computed(() => getReleaseMaterials(release.value))
 
 const date = computed(() => {
   const at = release.value?.publishedAt
@@ -88,37 +88,45 @@ const date = computed(() => {
   })
 })
 
-onMounted(async () => {
+onMounted(() => {
   os.value = detectPlatform(navigator.userAgent, navigator.maxTouchPoints)
 
   try {
     const cached = getCachedRelease(sessionStorage.getItem(CACHE_KEY), built)
     if (cached) {
       release.value = cached
-      return
     }
   } catch {
-    // 缓存不可读或损坏时仍向 GitHub 刷新。
-  }
-
-  try {
-    const res = await fetch(RELEASE_API, {
-      headers: { Accept: 'application/vnd.github+json' },
-      signal: AbortSignal.timeout(10000)
-    })
-    if (!res.ok) return
-    const fresh = slimRelease(await res.json())
-    if (!fresh) return
-    release.value = preferRelease(release.value, fresh)
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), value: release.value }))
-  } catch {
-    // 取不到最新版本时保留构建时快照（或命名规则表）
+    // 缓存不可读或损坏时保留构建快照。
   }
 })
+
+async function checkLatest() {
+  if (checking.value) return
+  checking.value = true
+  checkState.value = 'idle'
+  try {
+    const fresh = await fetchLatestRelease()
+    release.value = preferRelease(release.value, fresh)
+    checkState.value = 'success'
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), value: release.value }))
+    } catch { /* 禁用存储时仍可使用这次检查结果。 */ }
+  } catch {
+    checkState.value = 'error'
+  } finally {
+    checking.value = false
+  }
+}
 </script>
 
 <template>
   <div class="pp-dl">
+    <div class="pp-dl-check">
+      <p>{{ zh ? '列表显示站点更新时保存的版本，或你在当前标签页检查到的版本。点击下方按钮会向 GitHub 发送请求 IP 和浏览器请求信息，不发送搜索词或配置。' : 'The list shows the release saved with the website or checked in this tab. The button below contacts GitHub with your request IP and browser request information. It sends no search terms or configurations.' }} <a :href="withBase(zh ? '/guide/privacy.html#website' : '/en/guide/privacy.html#website')">{{ zh ? '官网隐私说明' : 'Website privacy' }}</a></p>
+      <button type="button" class="pp-dl-refresh" :disabled="checking" @click="checkLatest">{{ checking ? (zh ? '正在检查…' : 'Checking…') : (zh ? '向 GitHub 检查最新版本' : 'Check latest on GitHub') }}</button>
+      <p v-if="checkState !== 'idle'" role="status">{{ checkState === 'success' ? (zh ? '检查完成，已显示当前可获取的最新版本。' : 'Checked. Showing the newest available release.') : (zh ? '未能完成检查，仍显示原列表。可稍后重试，或打开下方 GitHub 发布页。' : 'Could not complete the check. The previous list remains available. Retry later or open the GitHub release page below.') }}</p>
+    </div>
     <template v-if="release && groups.length">
       <div class="pp-dl-meta">
         <strong>{{ release.tag }}</strong>
@@ -139,7 +147,7 @@ onMounted(async () => {
           <div class="pp-dl-arch">
             <strong>{{ archName(g.platform, row.arch) }}</strong>
             <span class="pp-dl-status" :class="{ ok: row.verification }">
-              {{ row.verification ? row.verification[zh ? 0 : 1] : zh ? '待目标设备运行测试' : 'Pending target-device testing' }}
+              {{ row.verification ? row.verification[zh ? 0 : 1] : zh ? '本版暂无运行验证记录' : 'No runtime checks recorded for this release' }}
             </span>
           </div>
           <div class="pp-dl-files">
@@ -168,5 +176,24 @@ onMounted(async () => {
         <div class="pp-dl-row"><div class="pp-dl-arch"><strong>Android · x64</strong></div><code>ppclash-android-x86_64-v&lt;version&gt;.apk</code></div>
       </div>
     </template>
+    <section id="release-materials" class="pp-dl-group">
+      <div class="pp-dl-platform">{{ zh ? '源码与许可材料' : 'Source & license materials' }}</div>
+      <p v-if="materials.length" class="pp-dl-note">
+        {{ zh ? '与上方安装包对应，可用同一份 SHA256SUMS 校验。' : 'For the installers above; verify with the same SHA256SUMS.' }}
+        <a :href="withBase(zh ? '/guide/about.html#source-materials' : '/en/guide/about.html#source-materials')">{{ zh ? '内容与重建说明' : 'Contents & rebuild guide' }}</a>
+      </p>
+      <p v-else class="pp-dl-note">
+        {{ zh ? '当前列表中没有源码与许可附件，可前往发布页查看。' : 'No source or license attachments are available in this list. Check the release page.' }}
+        <a :href="release?.url ?? GITHUB_RELEASES" target="_blank" rel="noopener">GitHub Releases</a>
+      </p>
+      <div v-for="material in materials" :key="material.kind" class="pp-dl-row">
+        <div class="pp-dl-arch"><strong>{{ MATERIAL_NAME[material.kind][zh ? 0 : 1] }}</strong></div>
+        <div class="pp-dl-files">
+          <a class="pp-dl-btn" :href="material.url" :title="material.name">
+            {{ zh ? '下载' : 'Download' }} <small>{{ sizeText(material.size) }}</small>
+          </a>
+        </div>
+      </div>
+    </section>
   </div>
 </template>

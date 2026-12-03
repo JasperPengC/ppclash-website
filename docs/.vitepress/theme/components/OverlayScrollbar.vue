@@ -56,18 +56,23 @@ const onPointerUp = () => {
   thumb.value?.classList.remove('dragging')
   window.removeEventListener('pointermove', onPointerMove)
   window.removeEventListener('pointerup', onPointerUp)
+  window.removeEventListener('pointercancel', onPointerUp)
+  window.removeEventListener('blur', onPointerUp)
   track.value?.classList.add('visible')
   clearTimeout(hideTimer)
   hideTimer = setTimeout(() => track.value?.classList.remove('visible'), 650)
 }
 
 const onPointerDown = (e: PointerEvent) => {
+  if (!e.isPrimary || e.button !== 0) return
   dragging = true
   dragStartY = e.clientY
   dragStartTop = document.documentElement.scrollTop
   thumb.value?.classList.add('dragging')
   window.addEventListener('pointermove', onPointerMove)
   window.addEventListener('pointerup', onPointerUp)
+  window.addEventListener('pointercancel', onPointerUp)
+  window.addEventListener('blur', onPointerUp)
   e.preventDefault()
 }
 
@@ -91,6 +96,8 @@ onBeforeUnmount(() => {
   thumb.value?.removeEventListener('pointerdown', onPointerDown)
   window.removeEventListener('pointermove', onPointerMove)
   window.removeEventListener('pointerup', onPointerUp)
+  window.removeEventListener('pointercancel', onPointerUp)
+  window.removeEventListener('blur', onPointerUp)
   clearTimeout(hideTimer)
   if (rafId) cancelAnimationFrame(rafId)
 })

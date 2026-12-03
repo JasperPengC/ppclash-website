@@ -43,10 +43,9 @@ const alt = computed(() =>
         decoding="async"
       />
     </div>
-    <div class="product-switch" role="tablist" :aria-label="zh ? '产品界面预览' : 'Product previews'">
+    <div class="product-switch" role="group" :aria-label="zh ? '产品界面预览' : 'Product previews'">
       <button
-        role="tab"
-        :aria-selected="shown === 'light'"
+        :aria-pressed="shown === 'light'"
         :class="['preview-tab', { active: shown === 'light' }]"
         type="button"
         @click="override = 'light'"
@@ -54,8 +53,7 @@ const alt = computed(() =>
         {{ zh ? '浅色界面' : 'Light' }}
       </button>
       <button
-        role="tab"
-        :aria-selected="shown === 'dark'"
+        :aria-pressed="shown === 'dark'"
         :class="['preview-tab', { active: shown === 'dark' }]"
         type="button"
         @click="override = 'dark'"
